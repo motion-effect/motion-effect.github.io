@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0b18">
+  <title>Offline · Motion Effect</title>
+  <style>
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#0d0b18;color:#f6f5fa;font:16px/1.6 Inter,system-ui,sans-serif}
+    main{max-width:440px;text-align:center}
+    .mark{width:72px;height:72px;margin:0 auto 20px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#7657ee,#67d8ff);font-size:32px;font-weight:800}
+    h1{margin:0 0 10px;font-size:30px}
+    p{margin:0 0 22px;color:#a19dbb}
+    button{border:0;border-radius:13px;padding:12px 18px;background:#7657ee;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">M</div>
+    <h1>Kamu sedang offline</h1>
+    <p>Koneksi belum tersedia. Buka kembali halaman yang sudah disimpan atau coba lagi saat internet kembali.</p>
+    <button type="button" onclick="location.reload()">Coba lagi</button>
+  </main>
+</body>
+</html>

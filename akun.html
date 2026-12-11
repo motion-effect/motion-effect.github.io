@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akun Motion Effect</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="locales/id.js"></script>
+<script src="i18n.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0d0b18;color:#f6f5fa;font:15px/1.6 Inter,system-ui,sans-serif;padding:20px 18px}
+main{max-width:420px;margin:auto}
+a{color:#b49cff;text-decoration:none}
+.card{background:#17142a;border:1px solid #2c2749;border-radius:24px;padding:24px;margin-top:24px;text-align:center}
+input,button{width:100%;font:inherit;font-size:16px;color:inherit;border:1px solid #2c2749;border-radius:14px;padding:13px;margin-top:10px;background:#0d0b18}
+button{background:#7657ee;border:0;font-weight:700}
+button:disabled{opacity:.5}
+.link{background:none;color:#b49cff}
+.alt{background:#fff;color:#191530}
+[hidden]{display:none!important}
+#msg{color:#ffc857;min-height:24px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+ <a href="index.html">← Kembali</a>
+ <div class="card">
+  <h1 id="title">Masuk</h1>
+  <form id="form">
+   <input id="name" placeholder="Nama" maxlength="30" hidden>
+   <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+   <input id="password" type="password" placeholder="Password (minimal 6)" minlength="6" required>
+   <button id="go">Masuk</button>
+   <button type="button" class="alt" id="google">Masuk dengan Google</button>
+   <button type="button" class="link" id="forgot">Forgot password?</button>
+   <button type="button" class="link" id="switch">Belum punya akun? Daftar</button>
+  </form>
+  <div id="user" hidden><h2 id="hello"></h2><p id="handle"></p><button id="logout">Keluar</button></div>
+  <p id="msg"></p>
+ </div>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: 'AIzaSyAAq0yCK5oy7wrkkR11xRJXIMcOgWdSMeU', // Isi dengan Web API Key asli Anda dari Firebase Console
+ authDomain: 'motion-effect-546f7.firebaseapp.com',
+ projectId: 'motion-effect-546f7',
+ appId: '1:808064851735:web:b76be7bd5583c9297ba152' // Isi dengan App ID asli Anda dari Firebase Console
+};
+
+const $=id=>document.getElementById(id);
+const tr=(text,values)=>window.MotionI18n.t(text,values);
+const say=text=>$('msg').textContent=tr(text);
+let reg=false, auth;
+
+const errors={
+ 'auth/invalid-credential':'Email atau kata sandi salah.',
+ 'auth/email-already-in-use':'Email sudah terdaftar.',
+ 'auth/invalid-email':'Format email salah.',
+ 'auth/weak-password':'Kata sandi terlalu lemah.',
+ 'auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.',
+ 'auth/network-request-failed':'Periksa koneksi internet.',
+ 'auth/unauthorized-domain':'Domain ini belum diizinkan di Firebase.',
+ 'auth/operation-not-allowed':'Metode masuk belum diaktifkan.',
+ 'auth/operation-not-supported-in-this-environment':'Buka melalui alamat HTTPS, bukan file lokal.'
+};
+
+async function run(task){
+ if(!auth)return say('Firebase belum siap.');
+ say('Memproses...');
+ try{await task();}catch(e){say(errors[e.code]?tr(errors[e.code]):tr('Gagal: {error}',{error:e.code||e.message}))}
+}
+
+function show(u){
+ try{
+  if(u)localStorage.setItem('me_user',JSON.stringify({displayName:u.displayName||'',email:u.email||''}));
+  else localStorage.removeItem('me_user');
+ }catch(e){say('Status akun tidak dapat disimpan di browser.')}
+ $('form').hidden=!!u;$('user').hidden=!u;
+ $('title').textContent=tr(u?'Akun kamu':reg?'Daftar':'Masuk');
+ if(u){$('hello').textContent=u.displayName||tr('Halo');$('handle').textContent=u.email}
+}
+
+$('switch').onclick=()=>{
+ reg=!reg;$('name').hidden=!reg;$('forgot').hidden=reg;say('');
+ $('go').textContent=tr(reg?'Buat akun':'Masuk');
+ $('switch').textContent=tr(reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar');
+ show(null);
+};
+
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const email=$('email').value.trim(),pass=$('password').value,name=$('name').value.trim();
+ run(async()=>{
+  if(reg){
+   const {user}=await createUserWithEmailAndPassword(auth,email,pass);
+   if(name){await updateProfile(user,{displayName:name});show(user)}
+  }else await signInWithEmailAndPassword(auth,email,pass);
+  $('password').value='';say('');
+ });
+};
+
+$('google').onclick=()=>run(async()=>{await signInWithPopup(auth,new GoogleAuthProvider());say('')});
+$('forgot').onclick=()=>{
+ const email=$('email').value.trim();
+ if(!email)return say('Isi email dulu.');
+ run(async()=>{await sendPasswordResetEmail(auth,email);say('Link reset sudah dikirim.')});
+};
+$('logout').onclick=()=>run(async()=>{await signOut(auth);say('')});
+
+try{
+ const app=initializeApp(firebaseConfig);
+ auth=getAuth(app);
+ onAuthStateChanged(auth,show);
+}catch(e){say('Firebase gagal inisialisasi.')}
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
