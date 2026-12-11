@@ -28,7 +28,7 @@
 .nav button svg,.nav-label{position:relative;z-index:1}
 .nav .nav-label{white-space:nowrap}
 .nav-label small{display:none}
-.nav-avatar{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid #ffffff25;border-radius:50%;background:linear-gradient(145deg,#b49cff55,#67d8ff33);color:var(--text);font-size:12px;font-weight:700}
+.nav-avatar{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid #ffffff25;border-radius:50%;background:linear-gradient(145deg,#b49cff55,#67d8ff33);color:var(--text);font-size:12px;font-weight:700;object-fit:cover}
 .nav-main,.nav-footer{display:contents}
 .nav-divider{display:none}
 .nav button:hover,.nav button.active{z-index:2;color:var(--text);background:transparent;box-shadow:none}

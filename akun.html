@@ -78,7 +78,12 @@ async function run(task){
 
 function show(u){
  try{
-  if(u)localStorage.setItem('me_user',JSON.stringify({displayName:u.displayName||'',email:u.email||''}));
+  if(u)localStorage.setItem('me_user',JSON.stringify({
+   uid:u.uid||'',
+   displayName:u.displayName||'',
+   email:u.email||'',
+   photoURL:u.photoURL||''
+  }));
   else localStorage.removeItem('me_user');
  }catch(e){say('Status akun tidak dapat disimpan di browser.')}
  $('form').hidden=!!u;$('user').hidden=!u;
@@ -97,15 +102,23 @@ $('form').onsubmit=e=>{
  e.preventDefault();
  const email=$('email').value.trim(),pass=$('password').value,name=$('name').value.trim();
  run(async()=>{
+  let user;
   if(reg){
-   const {user}=await createUserWithEmailAndPassword(auth,email,pass);
-   if(name){await updateProfile(user,{displayName:name});show(user)}
-  }else await signInWithEmailAndPassword(auth,email,pass);
+   const result=await createUserWithEmailAndPassword(auth,email,pass);
+   user=result.user;
+   if(name)await updateProfile(user,{displayName:name});
+  }else user=(await signInWithEmailAndPassword(auth,email,pass)).user;
+  show(user);
   $('password').value='';say('');
+  setTimeout(()=>{location.href='app.html#profile'},120);
  });
 };
 
-$('google').onclick=()=>run(async()=>{await signInWithPopup(auth,new GoogleAuthProvider());say('')});
+$('google').onclick=()=>run(async()=>{
+ const {user}=await signInWithPopup(auth,new GoogleAuthProvider());
+ show(user);say('');
+ setTimeout(()=>{location.href='app.html#profile'},120);
+});
 $('forgot').onclick=()=>{
  const email=$('email').value.trim();
  if(!email)return say('Isi email dulu.');

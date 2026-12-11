@@ -208,8 +208,11 @@ function renderSidebarProfile(){
  if(user){
   const name=user.displayName||user.email||'Profile';
   const initial=esc(name.trim().charAt(0).toUpperCase()||'P');
+  const avatar=user.photoURL
+   ?`<img class="nav-avatar" src="${esc(user.photoURL)}" alt="">`
+   :`<span class="nav-avatar">${initial}</span>`;
   button.setAttribute('aria-label',`Profile: ${name}`);
-  button.innerHTML=`<span class="nav-avatar">${initial}</span><span class="nav-label"><span>Profile</span><small>${esc(user.displayName||user.email||'Signed in')}</small></span>`;
+  button.innerHTML=`${avatar}<span class="nav-label"><span>Profile</span><small>${esc(user.displayName||user.email||'Signed in')}</small></span>`;
   button.onclick=()=>navigate('profile');
  }else{
   button.setAttribute('aria-label','Sign in');
@@ -221,7 +224,7 @@ function renderProfile(){
  const user=getAuthUser(),card=$('profileCard');
  if(!card)return;
  card.innerHTML=user
-  ?`<h3>${esc(user.displayName||'Akun Motion Effect')}</h3><p>${esc(user.email||'Signed in')}</p><button class="btn primary" onclick="location.href='akun.html'">Kelola akun</button>`
+  ?`<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">${user.photoURL?`<img src="${esc(user.photoURL)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:50%">`:`<span class="nav-avatar" style="width:72px;height:72px;flex-basis:72px;font-size:28px">${esc((user.displayName||user.email||'P').trim().charAt(0).toUpperCase())}</span>`}<div><h3>${esc(user.displayName||'Akun Motion Effect')}</h3><p>${esc(user.email||'Signed in')}</p></div></div><button class="btn primary" onclick="location.href='akun.html'">Kelola akun</button>`
   :`<h3>Welcome to Motion Effect</h3><p>Sign in to access your workspace.</p><button class="btn primary" onclick="location.href='akun.html'">Sign in</button>`;
 }
 renderSidebarProfile();
@@ -313,7 +316,7 @@ async function downloadLocal(id){const f=await store('readonly',s=>s.get(id));co
 async function deleteLocal(id){await store('readwrite',s=>s.delete(id));renderAudio();notify('Audio deleted.')}
 function preview(file,id){if(file){$(id).src=URL.createObjectURL(file);$(id).hidden=false}}
 
-applySettings();navigate('home');
+applySettings();navigate(location.hash==='#profile'?'profile':'home');
 </script>
 <style>
 #settings .item{padding:14px;min-height:70px;background:linear-gradient(120deg,#8b6cff1c,transparent 60%),var(--surface)}
