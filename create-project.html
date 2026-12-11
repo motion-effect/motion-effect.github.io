@@ -1,1 +1,249 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a10"><title>Create Project · Motion Effect</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><script src="locales/id.js"></script><script src="i18n.js"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#07080f;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.10);--text:#f5f4fa;--muted:#9a9bb0;--accent:#a58aff;--accent2:#6d55e9;--cyan:#2dd4ff;--pink:#ff6ec7}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding:22px;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 10% 0%,rgba(120,87,255,.22),transparent 60%),radial-gradient(600px 300px at 90% 100%,rgba(0,174,186,.18),transparent 60%),radial-gradient(500px 300px at 80% 10%,rgba(255,110,199,.12),transparent 60%);pointer-events:none;z-index:-1}button,input{font:inherit}button{cursor:pointer;color:inherit}.container{max-width:1080px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700;letter-spacing:-.5px}.brand span{color:var(--accent)} .brand em{font-style:normal;color:var(--cyan)}.back{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:20px;transition:.2s}.back:hover{border-color:var(--accent);transform:translateX(-2px)}.top{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px;flex-wrap:wrap}h1{font-size:38px;letter-spacing:-1.5px;line-height:1.05}h1 i{font-style:normal;background:linear-gradient(90deg,#a58aff,#2dd4ff,#ff6ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin-top:10px;max-width:520px}.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(165,138,255,.14);border:1px solid rgba(165,138,255,.3);padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700}.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:16px;align-items:start}.panel{padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:22px;backdrop-filter:blur(20px)}.field{margin-bottom:18px}label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:9px}label small{color:var(--muted);font-weight:400}.count{color:var(--muted);font-weight:400}input[type=text]{width:100%;padding:14px 14px;border-radius:13px;background:rgba(255,255,255,.055);border:1px solid var(--line);outline:none;color:#fff;font-size:13px}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(165,138,255,.18)}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>Create Project · Motion Effect</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="locales/id.js"></script>
+<script src="i18n.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080f;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.10);--text:#f5f4fa;--muted:#9a9bb0;--accent:#a58aff;--accent2:#6d55e9;--cyan:#2dd4ff;--pink:#ff6ec7}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding:22px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 10% 0%,rgba(120,87,255,.22),transparent 60%),radial-gradient(600px 300px at 90% 100%,rgba(0,174,186,.18),transparent 60%),radial-gradient(500px 300px at 80% 10%,rgba(255,110,199,.12),transparent 60%);pointer-events:none;z-index:-1}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+.container{max-width:1080px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700;letter-spacing:-.5px}
+.brand span{color:var(--accent)} .brand em{font-style:normal;color:var(--cyan)}
+.back{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:20px;transition:.2s}
+.back:hover{border-color:var(--accent);transform:translateX(-2px)}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:38px;letter-spacing:-1.5px;line-height:1.05}
+h1 i{font-style:normal;background:linear-gradient(90deg,#a58aff,#2dd4ff,#ff6ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin-top:10px;max-width:520px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(165,138,255,.14);border:1px solid rgba(165,138,255,.3);padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:16px;align-items:start}
+.panel{padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:22px;backdrop-filter:blur(20px)}
+.field{margin-bottom:18px}label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:9px}
+label small{color:var(--muted);font-weight:400}.count{color:var(--muted);font-weight:400}
+input[type=text]{width:100%;padding:14px 14px;border-radius:13px;background:rgba(255,255,255,.055);border:1px solid var(--line);outline:none;color:#fff;font-size:13px}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(165,138,255,.18)}
+input::placeholder{color:#6d6e82}
+/* custom dropdown - anti polos */
+.dd{position:relative}
+.dd-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:13px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:12.5px;text-align:left}
+.dd-btn b{font-size:12.5px}.dd-btn small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.dd-btn.open{border-color:var(--accent)}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#15151f;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px;z-index:50;display:none;max-height:320px;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.dd-list.show{display:block;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dd-search{width:100%;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;font-size:12px;outline:none;margin-bottom:6px}
+.dd-group{font-size:10px;letter-spacing:1.2px;color:var(--muted);padding:9px 10px 4px;font-weight:800}
+.dd-opt{width:100%;display:flex;justify-content:space-between;align-items:center;padding:11px 10px;border-radius:10px;background:transparent;border:0;text-align:left}
+.dd-opt:hover,.dd-opt.sel{background:rgba(165,138,255,.16)}
+.dd-opt b{font-size:12.5px}.dd-opt small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.dd-opt .tag{font-size:10px;background:rgba(45,212,255,.15);border:1px solid rgba(45,212,255,.3);padding:4px 7px;border-radius:999px;white-space:nowrap}
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.type{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:15px 12px;border-radius:16px;text-align:left;transition:.2s;position:relative;overflow:hidden}
+.type:hover{transform:translateY(-2px);border-color:rgba(165,138,255,.5)}
+.type.active{border-color:var(--accent);background:rgba(165,138,255,.14);box-shadow:0 0 0 1px rgba(165,138,255,.25),0 10px 30px rgba(109,85,233,.25)}
+.type .symbol{font-size:22px;margin-bottom:10px}.type strong{font-size:12.5px;display:block}.type small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11px;font-weight:700}
+.chip:hover,.chip.active{border-color:var(--accent);background:rgba(165,138,255,.16)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fps-preview{margin-top:10px;background:#0b0c15;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
+.ball{width:34px;height:34px;border-radius:50%;background:linear-gradient(120deg,#a58aff,#2dd4ff);flex-shrink:0}
+.fps-preview b{font-size:12px}.fps-preview p{font-size:11px;color:var(--muted);margin-top:2px}
+.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1;padding:14px;border-radius:14px;font-size:12.5px;font-weight:800}
+.cancel{border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.cancel:hover{border-color:#ff6b6b}
+.create{border:0;background:linear-gradient(120deg,#a58aff,#6d55e9);box-shadow:0 10px 28px rgba(111,86,255,.35);position:relative;overflow:hidden}
+.create:hover{filter:brightness(1.08)}
+/* preview kanan */
+.preview{position:sticky;top:18px}
+.canvas-wrap{background:#0b0c15;border:1px solid var(--line);border-radius:18px;padding:16px;overflow:hidden;position:relative}
+.canvas-wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(165,138,255,.18),transparent 40%,rgba(45,212,255,.14));pointer-events:none}
+.canvas{margin:14px auto;background:linear-gradient(135deg,#1a1b2e,#0e0f1e);border:1px solid rgba(255,255,255,.18);border-radius:10px;display:grid;place-items:center;position:relative;transition:.35s;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.canvas:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+.canvas span{position:relative;z-index:2;font-family:"Space Grotesk";font-weight:700;text-align:center;line-height:1.3}
+.canvas small{display:block;font-family:Inter;font-weight:400;color:var(--muted);font-size:11px;margin-top:4px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.meta div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px}
+.meta small{color:var(--muted);font-size:10px;display:block}.meta b{font-size:12px}
+.tip{margin-top:12px;background:rgba(45,212,255,.08);border:1px solid rgba(45,212,255,.22);border-radius:14px;padding:12px;font-size:11.5px;line-height:1.6;color:#cdeeff}
+.tip b{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,15px);opacity:0;background:#22222f;border:1px solid var(--line);border-radius:13px;padding:12px 16px;font-size:12px;transition:.2s;pointer-events:none;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.preview{position:static}h1{font-size:30px}body{padding:16px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div class="brand">MOTION <span>EFFECT.</span> <em>✦</em></div><button class="back" onclick="goBack()" title="Back to index.html">←</button></header>
+<div class="top"><div><span class="badge">✦ NEW PROJECT • MOTION EFFECT</span><h1 style="margin-top:12px">Create a <i>project.</i></h1><p class="subtitle">Set up your creative workspace. A combination of CapCut + Alight Motion + After Effects. You can change these settings later in the editor.</p></div><div class="badge">● AUTOSAVE ON</div></div>
+
+<div class="layout">
+<!-- KIRI -->
+<div class="panel">
+  <div class="field"><label>Project name <span class="count"><span id="nameCount">0</span>/60</span></label><input id="projectName" type="text" maxlength="60" placeholder="Give your project a name..." autocomplete="off"></div>
+
+  <div class="field"><label>Project type</label><div class="type-grid">
+    <button class="type active" data-type="Video" onclick="selectType(this)"><div class="symbol">🎬</div><strong>Video</strong><small>Video editing project</small></button>
+    <button class="type" data-type="Photo" onclick="selectType(this)"><div class="symbol">🖼️</div><strong>Photo</strong><small>Photo editing project</small></button>
+    <button class="type" data-type="Motion Graphics" onclick="selectType(this)"><div class="symbol">✧</div><strong>Motion Graphics</strong><small>Animation &amp; motion</small></button>
+    <button class="type" data-type="Other" onclick="selectType(this)"><div class="symbol">◇</div><strong>Other</strong><small>General creative project</small></button>
+  </div></div>
+
+  <div class="field"><label>Quick preset</label><div class="presets" id="presets">
+    <button class="chip" onclick="applyPreset(this,'16:9','1920x1080','30')">▶ YouTube</button>
+    <button class="chip" onclick="applyPreset(this,'9:16','1080x1920','30')">📱 TikTok / Reels</button>
+    <button class="chip" onclick="applyPreset(this,'9:16','1080x1920','60')">🎮 Shorts 60fps</button>
+    <button class="chip" onclick="applyPreset(this,'16:9','3840x2160','24')">🎞️ Cinematic 4K</button>
+    <button class="chip" onclick="applyPreset(this,'1:1','1080x1080','30')">⬛ Feed IG</button>
+  </div></div>
+
+  <div class="field"><label>Canvas ratio</label>
+    <div class="dd" id="ratioDD"><button class="dd-btn" onclick="toggleDD('ratioDD',this)"><span><b id="ratioLabel">16:9 · Landscape</b><small>Wide screen — YouTube / PC</small></span><span>▾</span></button>
+    <div class="dd-list"><input class="dd-search" placeholder="Search ratios..." oninput="filterDD(this)"></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="field"><label>Resolution</label>
+      <div class="dd" id="resDD"><button class="dd-btn" onclick="toggleDD('resDD',this)"><span><b id="resLabel">1920 × 1080</b><small>1080p · Full HD</small></span><span>▾</span></button><div class="dd-list"><input class="dd-search" placeholder="Search resolutions..." oninput="filterDD(this)"></div></div>
+    </div>
+    <div class="field"><label>Frame rate</label>
+      <div class="dd" id="fpsDD"><button class="dd-btn" onclick="toggleDD('fpsDD',this)"><span><b id="fpsLabel">30 FPS</b><small>Standard · Social</small></span><span>▾</span></button><div class="dd-list"><input class="dd-search" placeholder="Search FPS... e.g. 120 / 23.976" oninput="filterDD(this)"></div></div>
+    </div>
+  </div>
+
+  <div class="fps-preview"><div class="ball" id="ball"></div><div><b id="fpsDescTitle">30 FPS — Standard Smooth</b><p id="fpsDesc">Cocok untuk TikTok, Reels, YouTube biasa. Gerakan halus, file ringan.</p></div></div>
+
+  <div class="field" style="margin-top:16px"><label>Description <span><small>(optional)</small> <span class="count"><span id="descCount">0</span>/180</span></span></label><input id="description" type="text" maxlength="180" placeholder="What are you creating?"></div>
+
+  <div class="actions"><button class="cancel" onclick="goBack()">Cancel</button><button class="create" onclick="createProject()">Create project ↗</button></div>
+  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Cancel returns to <b style="color:#fff">index.html</b> • Create saves the project and opens the editor</p>
+</div>
+
+<!-- KANAN PREVIEW -->
+<div class="preview"><div class="panel canvas-wrap"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">Live Preview</b><span class="badge" id="liveBadge">16:9 • 30 FPS</span></div><div class="canvas" id="canvas"><span id="canvasText">16:9<small>1920 × 1080 • 30 FPS</small></span></div><div class="meta"><div><small>RATIO</small><b id="mRatio">16:9</b></div><div><small>RESOLUTION</small><b id="mRes">1920×1080</b></div><div><small>FPS</small><b id="mFps">30</b></div></div><div class="tip"><b>💡 Tips Motion Effect:</b> 24 FPS = cinematic, 60 FPS = super-smooth gaming, 120+ FPS = slow motion. Choose an FPS option to change the preview animation speed.</div></div></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const tr=(text,values)=>window.MotionI18n.t(text,values);
+let selectedType='Video';
+let state={ratio:'16:9',resolution:'1920x1080',fps:'30'};
+const ratios=[
+ {v:'16:9',t:'16:9 · Landscape',d:'Wide screen — YouTube / PC',g:'LANDSCAPE'},
+ {v:'9:16',t:'9:16 · Portrait',d:'TikTok / Reels / Shorts',g:'PORTRAIT'},
+ {v:'1:1',t:'1:1 · Square',d:'Feed Instagram',g:'SQUARE'},
+ {v:'4:5',t:'4:5 · Portrait social',d:'Feed IG portrait',g:'PORTRAIT'},
+ {v:'4:3',t:'4:3 · Classic',d:'Classic TV / retro',g:'CLASSIC'},
+ {v:'21:9',t:'21:9 · Ultrawide',d:'Cinematic ultrawide',g:'CINEMATIC'},
+ {v:'custom',t:'Custom / Manual',d:'Atur sendiri nanti di editor',g:'CUSTOM'},
+];
+const resolutions=[
+ {v:'1280x720',t:'1280 × 720',d:'720p · HD',g:'HD'},
+ {v:'1920x1080',t:'1920 × 1080',d:'1080p · Full HD',g:'FULL HD'},
+ {v:'2560x1440',t:'2560 × 1440',d:'1440p · QHD',g:'QHD'},
+ {v:'3840x2160',t:'3840 × 2160',d:'2160p · 4K',g:'4K'},
+ {v:'1080x1920',t:'1080 × 1920',d:'Portrait Full HD',g:'PORTRAIT'},
+ {v:'1080x1080',t:'1080 × 1080',d:'Square HD',g:'SQUARE'},
+ {v:'1080x1350',t:'1080 × 1350',d:'4:5 Portrait',g:'PORTRAIT'},
+ {v:'1440x1080',t:'1440 × 1080',d:'4:3 Classic',g:'CLASSIC'},
+];
+const fpsList=[
+ {v:'12',t:'12 FPS',d:'Stop motion / rough animation',tag:'STOP MOTION',g:'ANIMATION'},
+ {v:'15',t:'15 FPS',d:'Light animation / battery-saving',tag:'LIGHT',g:'ANIMATION'},
+ {v:'23.976',t:'23.976 FPS',d:'NTSC film — Hollywood standard',tag:'FILM',g:'FILM'},
+ {v:'24',t:'24 FPS',d:'Film Look — Cinematic',tag:'CINEMATIC',g:'FILM'},
+ {v:'25',t:'25 FPS',d:'European / Indonesian PAL TV',tag:'BROADCAST',g:'BROADCAST'},
+ {v:'29.97',t:'29.97 FPS',d:'Broadcast NTSC TV',tag:'BROADCAST',g:'BROADCAST'},
+ {v:'30',t:'30 FPS',d:'Standard · Social',tag:'STANDARD',g:'STANDARD'},
+ {v:'48',t:'48 FPS',d:'HFR — Hobbit style',tag:'HFR',g:'STANDARD'},
+ {v:'50',t:'50 FPS',d:'Broadcast PAL 50Hz',tag:'BROADCAST',g:'BROADCAST'},
+ {v:'59.94',t:'59.94 FPS',d:'Broadcast NTSC smooth',tag:'BROADCAST',g:'BROADCAST'},
+ {v:'60',t:'60 FPS',d:'Super Smooth · Gaming',tag:'SMOOTH',g:'GAMING'},
+ {v:'90',t:'90 FPS',d:'VR / super smooth',tag:'VR',g:'GAMING'},
+ {v:'120',t:'120 FPS',d:'Slow Motion 4x',tag:'SLOW-MO',g:'SLOW-MO'},
+ {v:'144',t:'144 FPS',d:'Gaming monitor 144Hz',tag:'GAMING',g:'GAMING'},
+ {v:'165',t:'165 FPS',d:'Gaming monitor 165Hz',tag:'GAMING',g:'GAMING'},
+ {v:'240',t:'240 FPS',d:'Super Slow-Mo 8x',tag:'SLOW-MO',g:'SLOW-MO'},
+ {v:'480',t:'480 FPS',d:'Extreme Slow-Mo',tag:'EXTREME',g:'SLOW-MO'},
+ {v:'960',t:'960 FPS',d:'Flagship phone super slow motion',tag:'EXTREME',g:'SLOW-MO'},
+];
+function buildDD(id,list,onPick){
+  const wrap=document.getElementById(id); const listEl=wrap.querySelector('.dd-list');
+  let lastG='';
+  list.forEach(o=>{
+    if(o.g!==lastG){const g=document.createElement('div');g.className='dd-group';g.textContent=tr(o.g);listEl.appendChild(g);lastG=o.g;}
+    const b=document.createElement('button');b.className='dd-opt';b.dataset.v=o.v;
+    b.innerHTML='<span><b>'+tr(o.t)+'</b><small>'+tr(o.d)+'</small></span>'+(o.tag?'<span class="tag">'+tr(o.tag)+'</span>':'');
+    b.onclick=()=>{onPick(o);closeAllDD();}; listEl.appendChild(b);
+  });
+}
+function toggleDD(id,btn){const el=document.getElementById(id).querySelector('.dd-list');const was=el.classList.contains('show');closeAllDD();if(!was){el.classList.add('show');btn.classList.add('open');}}
+function closeAllDD(){document.querySelectorAll('.dd-list').forEach(e=>e.classList.remove('show'));document.querySelectorAll('.dd-btn').forEach(e=>e.classList.remove('open'));}
+function filterDD(inp){const q=inp.value.toLowerCase();inp.parentElement.querySelectorAll('.dd-opt').forEach(o=>{o.style.display=o.textContent.toLowerCase().includes(q)?'flex':'none';});}
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAllDD();});
+buildDD('ratioDD',ratios,o=>{state.ratio=o.v;document.getElementById('ratioLabel').textContent=tr(o.t);updatePreview();});
+buildDD('resDD',resolutions,o=>{state.resolution=o.v;document.getElementById('resLabel').textContent=tr(o.t);updatePreview();});
+buildDD('fpsDD',fpsList,o=>{setFPS(o);});
+function setFPS(o){
+  state.fps=o.v;
+  document.getElementById('fpsLabel').textContent=tr(o.t);
+  document.getElementById('fpsDescTitle').textContent=tr(o.t)+' — '+tr(o.d);
+  document.getElementById('fpsDesc').textContent=tr(o.d)+'. '+tr('The preview ball below will match this FPS speed.');
+  document.querySelectorAll('#fpsDD .dd-opt').forEach(x=>x.classList.toggle('sel',x.dataset.v===o.v));
+  updatePreview();
+  const ball=document.getElementById('ball');
+  const dur=Math.max(0.35, 2.2 - (parseFloat(o.v)/120));
+  ball.style.transition='transform '+dur+'s ease-in-out';
+  ball.style.transform='translateX(36px)';
+  setTimeout(()=>ball.style.transform='translateX(0)', dur*1000);
+}
+function selectType(btn){document.querySelectorAll('.type').forEach(b=>b.classList.remove('active'));btn.classList.add('active');selectedType=btn.dataset.type;updatePreview();}
+function applyPreset(btn,ratio,res,fps){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');
+  state.ratio=ratio;state.resolution=res;
+  const ro=ratios.find(x=>x.v===ratio); if(ro)document.getElementById('ratioLabel').textContent=tr(ro.t);
+  const reo=resolutions.find(x=>x.v===res); if(reo)document.getElementById('resLabel').textContent=tr(reo.t);
+  const fo=fpsList.find(x=>x.v===String(fps)); if(fo)setFPS(fo); else updatePreview();
+}
+// === CANCEL & BACK -> index.html (FIX UTAMA) ===
+function goBack(){ location.href='index.html'; }
+function notify(m){const el=document.getElementById('toast');el.textContent=tr(m);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
+function updatePreview(){
+  const canvas=document.getElementById('canvas');
+  const map={'16:9':[280,158],'9:16':[150,266],'1:1':[200,200],'4:5':[180,225],'4:3':[220,165],'21:9':[300,128],'custom':[240,160]};
+  const s=map[state.ratio]||[260,160];
+  canvas.style.width=s[0]+'px';canvas.style.height=s[1]+'px';
+  document.getElementById('canvasText').innerHTML=state.ratio+'<small>'+state.resolution.replace('x',' × ')+' • '+state.fps+' FPS</small>';
+  document.getElementById('mRatio').textContent=state.ratio;
+  document.getElementById('mRes').textContent=state.resolution;
+  document.getElementById('mFps').textContent=state.fps;
+  document.getElementById('liveBadge').textContent=state.ratio+' • '+state.fps+' FPS';
+}
+function createProject(){
+  const name=document.getElementById('projectName').value.trim();
+  if(!name){notify('Please enter a project name.');document.getElementById('projectName').focus();return;}
+  const project={id:'project_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,type:selectedType,ratio:state.ratio,resolution:state.resolution,fps:state.fps,description:document.getElementById('description').value.trim(),createdAt:new Date().toISOString(),date:new Date().toLocaleDateString('id-ID')};
+  let projects=[]; try{projects=JSON.parse(localStorage.getItem('me_projects')||'[]')}catch{}
+  projects.unshift(project); localStorage.setItem('me_projects',JSON.stringify(projects)); localStorage.setItem('me_last_project',project.id);
+  notify('Project created! Opening editor...'); setTimeout(()=>location.href='index.html?project='+encodeURIComponent(project.id),600);
+}
+document.getElementById('projectName').addEventListener('input',e=>document.getElementById('nameCount').textContent=e.target.value.length);
+document.getElementById('description').addEventListener('input',e=>document.getElementById('descCount').textContent=e.target.value.length);
+document.getElementById('projectName').addEventListener('keydown',e=>{if(e.key==='Enter')createProject();});
+setFPS(fpsList.find(x=>x.v==='30')); updatePreview();
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
