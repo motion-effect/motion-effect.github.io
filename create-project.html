@@ -86,7 +86,7 @@ input::placeholder{color:#6d6e82}
 </head>
 <body>
 <div class="container">
-<header><div class="brand">MOTION <span>EFFECT.</span> <em>✦</em></div><button class="back" onclick="goBack()" title="Back to index.html">←</button></header>
+<header><div class="brand">MOTION <span>EFFECT.</span> <em>✦</em></div><button class="back" onclick="goBack()" title="Back to app.html">←</button></header>
 <div class="top"><div><span class="badge">✦ NEW PROJECT • MOTION EFFECT</span><h1 style="margin-top:12px">Create a <i>project.</i></h1><p class="subtitle">Set up your creative workspace. A combination of CapCut + Alight Motion + After Effects. You can change these settings later in the editor.</p></div><div class="badge">● AUTOSAVE ON</div></div>
 
 <div class="layout">
@@ -128,7 +128,7 @@ input::placeholder{color:#6d6e82}
   <div class="field" style="margin-top:16px"><label>Description <span><small>(optional)</small> <span class="count"><span id="descCount">0</span>/180</span></span></label><input id="description" type="text" maxlength="180" placeholder="What are you creating?"></div>
 
   <div class="actions"><button class="cancel" onclick="goBack()">Cancel</button><button class="create" onclick="createProject()">Create project ↗</button></div>
-  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Cancel returns to <b style="color:#fff">index.html</b> • Create saves the project and opens the editor</p>
+  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Cancel returns to <b style="color:#fff">app.html</b> • Create saves the project and opens the editor</p>
 </div>
 
 <!-- KANAN PREVIEW -->
@@ -217,7 +217,7 @@ function applyPreset(btn,ratio,res,fps){
   const reo=resolutions.find(x=>x.v===res); if(reo)document.getElementById('resLabel').textContent=tr(reo.t);
   const fo=fpsList.find(x=>x.v===String(fps)); if(fo)setFPS(fo); else updatePreview();
 }
-// === CANCEL & BACK -> index.html (FIX UTAMA) ===
+// === CANCEL & BACK -> app.html ===
 function goBack(){ location.href='app.html'; }
 function notify(m){const el=document.getElementById('toast');el.textContent=tr(m);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
 function updatePreview(){
