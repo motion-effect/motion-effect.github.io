@@ -207,7 +207,7 @@ window.MotionLocales = window.MotionLocales || {};
     'SLOW-MO': 'GERAK LAMBAT',
     'SMOOTH': 'HALUS',
     'EXTREME': 'EKSTREM',
-    'Back to index.html': 'Kembali ke index.html',
+    'Back to app.html': 'Kembali ke app.html',
     'Account': 'Akun',
     'Password (minimal 6)': 'Kata sandi (minimal 6)',
     'Sign in with Google': 'Masuk dengan Google',
