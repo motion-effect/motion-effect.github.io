@@ -3,7 +3,7 @@
   "short_name": "Motion Effect",
   "description": "Creative workspace for video, photo, and motion projects.",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

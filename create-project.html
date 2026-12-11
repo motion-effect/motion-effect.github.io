@@ -218,7 +218,7 @@ function applyPreset(btn,ratio,res,fps){
   const fo=fpsList.find(x=>x.v===String(fps)); if(fo)setFPS(fo); else updatePreview();
 }
 // === CANCEL & BACK -> index.html (FIX UTAMA) ===
-function goBack(){ location.href='index.html'; }
+function goBack(){ location.href='app.html'; }
 function notify(m){const el=document.getElementById('toast');el.textContent=tr(m);el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
 function updatePreview(){
   const canvas=document.getElementById('canvas');
@@ -237,7 +237,7 @@ function createProject(){
   const project={id:'project_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,type:selectedType,ratio:state.ratio,resolution:state.resolution,fps:state.fps,description:document.getElementById('description').value.trim(),createdAt:new Date().toISOString(),date:new Date().toLocaleDateString('id-ID')};
   let projects=[]; try{projects=JSON.parse(localStorage.getItem('me_projects')||'[]')}catch{}
   projects.unshift(project); localStorage.setItem('me_projects',JSON.stringify(projects)); localStorage.setItem('me_last_project',project.id);
-  notify('Project created! Opening editor...'); setTimeout(()=>location.href='index.html?project='+encodeURIComponent(project.id),600);
+  notify('Project created! Opening editor...'); setTimeout(()=>location.href='app.html?project='+encodeURIComponent(project.id),600);
 }
 document.getElementById('projectName').addEventListener('input',e=>document.getElementById('nameCount').textContent=e.target.value.length);
 document.getElementById('description').addEventListener('input',e=>document.getElementById('descCount').textContent=e.target.value.length);
