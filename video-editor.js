@@ -104,6 +104,8 @@
           <button class="btn ve-desktop-action" type="button" data-action="redo" id="veRedo" title="Redo · Ctrl+Shift+Z" aria-label="Redo">↷</button>
           <button class="btn ve-desktop-action" type="button" data-action="split" id="veSplit" title="Split at playhead · Ctrl+B">Split</button>
           <button class="btn ve-desktop-action" type="button" data-action="duplicate" id="veDuplicate" title="Duplicate clip · Ctrl+D">Duplicate</button>
+          <button class="btn" type="button" data-action="media-panel">Media</button>
+          <button class="btn" type="button" data-action="inspector-panel">Inspektur</button>
           <button class="btn ve-optional" type="button" data-action="text">＋ Text</button>
           <button class="btn primary" type="button" data-action="export">Export</button>
         </div>
@@ -111,7 +113,7 @@
       <div class="ve-workspace">
         <aside class="ve-media-panel" aria-label="${t('Media library')}">
           <div class="ve-media-head">
-            <h3>${t('Media library')} <span id="veMediaCount">0</span></h3>
+            <div class="ve-mobile-panel-head"><h3>${t('Media library')} <span id="veMediaCount">0</span></h3><button class="btn ve-mobile-close" type="button" data-action="close-panels">Tutup</button></div>
             <label class="btn ve-import" for="veImport">＋ ${t('Import')}</label>
             <input id="veImport" type="file" accept="video/*,image/*,audio/*" multiple hidden>
           </div>
@@ -143,7 +145,7 @@
           <div class="ve-status" id="veStatus" role="status"></div>
         </section>
         <aside class="ve-inspector">
-          <div class="ve-inspector-head"><h3>Inspector</h3><button class="btn" type="button" data-action="delete-clip" id="veDeleteClip" hidden>Delete clip</button></div>
+          <div class="ve-inspector-head"><div class="ve-mobile-panel-head"><h3>Inspector</h3><button class="btn ve-mobile-close" type="button" data-action="close-panels">Tutup</button></div><button class="btn" type="button" data-action="delete-clip" id="veDeleteClip" hidden>Delete clip</button></div>
           <div class="ve-inspector-fields" id="veInspectorFields"><p class="ve-empty">Select a clip to edit its timing and properties.</p></div>
         </aside>
       </div>
@@ -629,7 +631,16 @@
     const button = event.target.closest('[data-action]');
     if (button) {
       const action = button.dataset.action;
-      if (action === 'back') {
+      if (action === 'media-panel') {
+        root.querySelector('.ve-media-panel')?.classList.toggle('is-open');
+        root.querySelector('.ve-inspector')?.classList.remove('is-open');
+      } else if (action === 'inspector-panel') {
+        root.querySelector('.ve-inspector')?.classList.toggle('is-open');
+        root.querySelector('.ve-media-panel')?.classList.remove('is-open');
+      } else if (action === 'close-panels') {
+        root.querySelector('.ve-media-panel')?.classList.remove('is-open');
+        root.querySelector('.ve-inspector')?.classList.remove('is-open');
+      } else if (action === 'back') {
         if (typeof window.navigate === 'function') window.navigate('projects');
       } else if (action === 'play') {
         if (playing) pausePlayback();
