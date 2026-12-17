@@ -1,0 +1,37 @@
+/* Motion Effect — Profile Studio */
+.profile-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #ffffff19;border-radius:24px;background:linear-gradient(135deg,#252044 0%,#19172c 55%,#10252d 100%);box-shadow:0 18px 48px #0003}
+.profile-hero:before{content:"";position:absolute;width:230px;height:230px;right:-85px;top:-125px;border-radius:50%;background:#a58aff38;filter:blur(12px)}
+.profile-top{position:relative;display:flex;align-items:center;gap:15px;min-width:0}
+.profile-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:25px;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff38;background:linear-gradient(145deg,#b49cff,#5541b7);font:800 28px Sora;color:white;box-shadow:0 10px 30px #0004}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-identity{min-width:0;flex:1}.profile-identity h2{font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-identity p{color:#c2bddb;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-tag{display:inline-flex;margin-top:7px;padding:4px 9px;border-radius:30px;background:#ffffff13;border:1px solid #ffffff1c;color:#d9d1ff;font-size:10px;font-weight:700;letter-spacing:.4px}
+.profile-actions{display:flex;gap:8px;margin-top:18px;position:relative}.profile-actions .btn{flex:1;background:#ffffff12;border-color:#ffffff24;color:#fff}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.profile-stat{padding:14px;border-radius:17px;background:var(--surface);border:1px solid var(--line)}
+.profile-stat b{display:block;font:700 21px Sora;color:var(--accent)}.profile-stat span{font-size:10px;color:var(--muted)}
+.profile-section-title{font:700 13px Sora;margin:23px 0 10px}
+.profile-menu{display:grid;gap:8px}
+.profile-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);background:var(--surface);border-radius:16px;color:var(--text);text-align:left;width:100%;min-height:62px}
+.profile-row:active{transform:scale(.99)}
+.profile-row .pr-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#a58aff19;color:var(--accent);font-size:17px}
+.profile-row .pr-copy{flex:1;min-width:0}.profile-row b{display:block;font-size:12px}.profile-row small{font-size:10px;color:var(--muted)}
+.profile-row .pr-arrow{color:var(--muted);font-size:18px}
+.profile-note{font-size:10px;color:var(--muted);text-align:center;margin:18px 0}
+.me-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-end;justify-content:center;background:#000a;backdrop-filter:blur(8px);padding:12px}
+.me-modal.open{display:flex}.me-dialog{width:min(100%,520px);max-height:88dvh;overflow:auto;background:#17142a;border:1px solid #ffffff20;border-radius:25px;padding:20px;box-shadow:0 24px 80px #0009;animation:me-rise .25s ease}
+@keyframes me-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.me-dialog h2{font-size:18px;margin-bottom:5px}.me-dialog>p{font-size:11px;color:#a19dbb;margin-bottom:17px}
+.me-field{display:grid;gap:6px;margin:12px 0}.me-field label{font-size:11px;color:#c7c2dc;font-weight:700}.me-field input,.me-field textarea,.me-field select{width:100%;padding:12px;border-radius:12px;border:1px solid #393253;background:#0d0b18;color:#fff;outline:none}.me-field textarea{min-height:76px;resize:vertical}
+.me-dialog-actions{display:flex;gap:9px;margin-top:18px}.me-dialog-actions button{flex:1}
+.me-setting-group{padding:15px;border:1px solid var(--line);border-radius:17px;background:var(--surface);margin:10px 0}
+.me-setting-group h3{font-size:12px;margin-bottom:11px}.me-setting-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:12px}.me-setting-line:first-of-type{border-top:0}
+.me-switch{appearance:none;width:43px;height:25px;border-radius:30px;background:#464158;position:relative;flex:0 0 auto;cursor:pointer}.me-switch:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.me-switch:checked{background:#8065ed}.me-switch:checked:after{left:21px}
+@media(min-width:700px){.me-modal{align-items:center}.me-dialog{border-radius:25px}}
+:root[data-me-theme="light"] .profile-hero{background:linear-gradient(135deg,#e8e1ff,#f4f1ff 58%,#e1f6f8);border-color:#dcd4f3}
+:root[data-me-theme="light"] .profile-identity p,:root[data-me-theme="light"] .profile-tag{color:#51486d}
+:root[data-me-theme="light"] .profile-tag{background:#ffffff8a;border-color:#ffffff}
+:root[data-me-theme="light"] .profile-actions .btn{color:#29223f;background:#ffffff9c;border-color:#d9d0f1}
+:root[data-me-theme="light"] .me-dialog{background:#fff;color:#211d30;border-color:#e5e0f0}
+:root[data-me-theme="light"] .me-dialog>p,:root[data-me-theme="light"] .me-field label{color:#777188}
+:root[data-me-theme="light"] .me-field input,:root[data-me-theme="light"] .me-field textarea,:root[data-me-theme="light"] .me-field select{background:#f6f4fb;color:#211d30;border-color:#e1dced}
