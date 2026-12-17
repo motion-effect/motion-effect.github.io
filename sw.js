@@ -1,4 +1,4 @@
-const CACHE_NAME = 'motion-effect-v5';
+const CACHE_NAME = 'motion-effect-v6';
 const APP_SHELL = [
   './',
   './index.html',
