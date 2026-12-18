@@ -123,6 +123,7 @@ import { auth, watchAuth, loadUserProfile, saveUserProfile } from "./firebase-co
   async function save(){
     const u=auth.currentUser||null,m=readMeta(),name=$("meName").value.trim(),username=$("meUsername").value.trim().replace(/^@/,"").replace(/[^a-zA-Z0-9_.]/g,"").toLowerCase(),bio=$("meBio").value.trim();
     if(!name)return notify("Nama tampilan tidak boleh kosong.");
+    if(username.length<3)return notify("Username minimal 3 karakter.");
     const button=$("meSaveProfile");if(button){button.disabled=true;button.textContent="Menyimpan…";}
     try{
       const avatar=pendingAvatar?await compress(pendingAvatar,"avatar"):(m.avatar||"");
@@ -190,8 +191,10 @@ import { auth, watchAuth, loadUserProfile, saveUserProfile } from "./firebase-co
   watchAuth(user=>{
     if(user){
       const cached={uid:user.uid,displayName:user.displayName||"",email:user.email||"",photoURL:user.photoURL||""};
-      localStorage.setItem("me_user",JSON.stringify(cached));syncProfile(user);
-    }else{localStorage.removeItem("me_user");render();}
+      localStorage.setItem("me_user",JSON.stringify(cached));
+      if(typeof window.renderSidebarProfile==="function")window.renderSidebarProfile();
+      render();syncProfile(user);
+    }else{localStorage.removeItem("me_user");if(typeof window.renderSidebarProfile==="function")window.renderSidebarProfile();render();}
   });
   window.addEventListener("storage",e=>{if(["me_user","me_profile","me_projects"].includes(e.key))render();});
 })();
