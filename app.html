@@ -204,12 +204,12 @@ $('nav').innerHTML=`<div class="nav-main">
  <button id="navProfile" data-page="profile" aria-label="Profile" onclick="navigate('profile')"></button>
 </div>`;
 function renderSidebarProfile(){
- const user=getAuthUser(),button=$('navProfile');
+ const user=getAuthUser(),meta=(()=>{try{return JSON.parse(localStorage.getItem('me_profile')||'{}')}catch{return {}}})(),button=$('navProfile');
  if(!button)return;
  if(user){
-  const name=user.displayName||user.email||'Profile';
+  const name=meta.name||user.displayName||user.email||'Profile';
   const initial=esc(name.trim().charAt(0).toUpperCase()||'P');
-  const avatar=user.photoURL
+  const avatar=meta.avatar||user.photoURL
    ?`<img class="nav-avatar" src="${esc(user.photoURL)}" alt="">`
    :`<span class="nav-avatar">${initial}</span>`;
   button.setAttribute('aria-label',`Profile: ${name}`);
@@ -406,7 +406,7 @@ icon.onload=()=>{icon.alt='';icon.width=icon.height=26;document.querySelector('.
 icon.src='spotify-icon.svg';
 </script>
 <script src="app-shell.js"></script>
-<script type="module" src="profile-pro.js?v=2.0"></script>
+<script type="module" src="profile-pro.js?v=2.1"></script>
 <script src="video-editor.js?v=20261218-mobile-editor"></script>
 <script src="project-format.js?v=1.1"></script>
 <script src="project-interchange-ui.js?v=1.0"></script>
