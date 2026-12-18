@@ -248,11 +248,12 @@ function navigate(page){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
  scrollTo(0,0);render();
+ if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
 }
 window.addEventListener('storage',event=>{
  if(event.key==='me_user'){
   renderSidebarProfile();
-  if($('profile').classList.contains('active'))renderProfile();
+  if($('profile').classList.contains('active')){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
  }
 });
 function openCreate(){location.href='create-project.html'}
@@ -406,7 +407,7 @@ icon.onload=()=>{icon.alt='';icon.width=icon.height=26;document.querySelector('.
 icon.src='spotify-icon.svg';
 </script>
 <script src="app-shell.js"></script>
-<script type="module" src="profile-pro.js?v=2.1"></script>
+<script type="module" src="profile-pro.js?v=2.3"></script>
 <script src="video-editor.js?v=20261218-mobile-editor"></script>
 <script src="project-format.js?v=1.1"></script>
 <script src="project-interchange-ui.js?v=1.0"></script>
