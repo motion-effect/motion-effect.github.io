@@ -53,10 +53,6 @@
 #editor .ve-timeline-head{background:#17142a}
 #editor .ve-clip{border-radius:9px}
 #editor .ve-clip.selected{outline-color:#d8ceff}
-.nav{background:color-mix(in srgb,#17142a 90%,transparent);border-color:#ffffff16;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
-.nav button:not([data-page=profile]){min-height:52px;border-radius:14px;transition:color .2s,background .2s,transform .2s}
-.nav button:not([data-page=profile]).active{color:#f6f5fa;background:#a58aff18}
-.nav button:not([data-page=profile]):active{transform:scale(.94)}
 .nav button:not([data-page=profile]) svg{width:23px;height:23px}
 @media(min-width:900px){
  .app>header{max-width:1180px;margin:0 auto 24px}
@@ -80,12 +76,9 @@
  #projects .item .btn{flex:1}
  #spotify .row{gap:8px}
  #spotify .row .btn{padding:8px 9px;font-size:11px}
- .nav{min-height:66px;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
- .nav button:not([data-page=profile]){min-height:48px;gap:3px;font-size:10px}
- .nav button:not([data-page=profile]) svg{width:22px;height:22px}
 }
 @media(prefers-reduced-motion:reduce){
- .page:not(#profile),#home .card,#tools .card,.page:not(#profile) .btn,.nav button:not([data-page=profile]){animation:none!important;transition:none!important}
+ .page:not(#profile),#home .card,#tools .card,.page:not(#profile) .btn{animation:none!important;transition:none!important}
 }
 
 /* Account sign-in screen */
