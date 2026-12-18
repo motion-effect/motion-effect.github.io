@@ -7,7 +7,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAAq0yCK5oy7wrkkR11xJXIMcOgWdSMeU",
+  apiKey: "AIzaSyAAq0yCK5oy7wrkkR11xRJXIMcOgWdSMeU",
   authDomain: "motion-effect-546f7.firebaseapp.com",
   projectId: "motion-effect-546f7",
   appId: "1:808064851735:web:b76be7bd5583c9297ba152"
@@ -63,4 +63,16 @@ export async function listCloudProjects(user) {
 export async function deleteCloudProject(user, id) {
   if (!user) throw new Error("Silakan masuk ke akun Motion Effect terlebih dahulu.");
   await deleteDoc(doc(db, "users", user.uid, "projects", String(id)));
+}
+
+export async function loadUserProfile(user) {
+  if (!user) return null;
+  const snap = await getDoc(doc(db, "users", user.uid));
+  return snap.exists() ? snap.data() : null;
+}
+export async function saveUserProfile(user, profile) {
+  if (!user) throw new Error("Silakan masuk terlebih dahulu.");
+  const payload = { ...profile, uid: user.uid, email: user.email || "", updatedAt: serverTimestamp() };
+  await setDoc(doc(db, "users", user.uid), payload, { merge: true });
+  return payload;
 }
