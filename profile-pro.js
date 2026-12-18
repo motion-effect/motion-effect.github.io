@@ -156,10 +156,7 @@ import { auth, watchAuth, loadUserProfile, saveUserProfile } from "./firebase-co
     try{
       const remote=await loadUserProfile(user);
       if(remote&&remote.profileVersion>=2){
-        const local=readMeta(),merged={...remote,...local};
-        for(const key of ["name","username","bio","avatar","banner","showUsername","showStats","notifications","profileMotion"]){
-          if(remote[key]!==undefined && local[key]===undefined)merged[key]=remote[key];
-        }
+        const local=readMeta(),merged={...local,...remote};
         localStorage.setItem("me_profile",JSON.stringify(merged));
       }else if(!remote){
         const m=readMeta();await saveUserProfile(user,{name:m.name||user.displayName||"",username:m.username||"",bio:m.bio||"",avatar:m.avatar||"",banner:m.banner||"",profileVersion:2});
