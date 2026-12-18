@@ -72,7 +72,6 @@ body.no-motion *{animation:none!important}
 <script src="locales/id.js"></script>
 <script src="i18n.js"></script>
   <link rel="stylesheet" href="profile-pro.css">
-  <link rel="stylesheet" href="motion-effect-refresh.css?v=1.0">
 </head>
 <body>
 <div class="startup-splash" id="startupSplash" role="status" aria-label="Loading Motion Effect">
@@ -210,9 +209,8 @@ function renderSidebarProfile(){
  if(user){
   const name=meta.name||user.displayName||user.email||'Profile';
   const initial=esc(name.trim().charAt(0).toUpperCase()||'P');
-  const avatarUrl=meta.avatar||user.photoURL||"";
-  const avatar=avatarUrl
-   ?`<img class="nav-avatar" src="${esc(avatarUrl)}" alt="">`
+  const avatar=meta.avatar||user.photoURL
+   ?`<img class="nav-avatar" src="${esc(avatar)}" alt="">`
    :`<span class="nav-avatar">${initial}</span>`;
   button.setAttribute('aria-label',`Profile: ${name}`);
   button.innerHTML=`${avatar}<span class="nav-label"><span>Profile</span><small>${esc(user.displayName||user.email||'Signed in')}</small></span>`;
