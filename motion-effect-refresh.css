@@ -1,0 +1,129 @@
+
+/* Motion Effect — Android-first interface refresh.
+   Visual layer only: no changes to app logic, profile UI, or startup splash. */
+.app>header{padding:10px 2px 18px;margin-bottom:16px;border-bottom:1px solid #ffffff0d}
+.app>header .brand{font-size:20px;letter-spacing:-.045em}
+.page:not(#profile){animation-duration:.32s}
+.page:not(#profile)>h1{font-size:clamp(25px,6vw,34px);letter-spacing:-.045em}
+.page:not(#profile)>.sub{font-size:13px;line-height:1.65;margin:7px 0 22px;color:#a9a5bf}
+#home .hero{position:relative;isolation:isolate;overflow:hidden;min-height:218px;padding:clamp(23px,5vw,34px);border:1px solid #ffffff28;border-radius:26px;background:linear-gradient(125deg,#6346d8 0%,#7657ee 45%,#4b72d9 100%);box-shadow:0 18px 45px #5e47cb35}
+#home .hero:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-75px;top:-105px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 52px #ffffff06}
+#home .hero:after{content:"";position:absolute;z-index:-1;width:140px;height:140px;right:18px;bottom:-105px;border-radius:50%;background:#7de4ff55;filter:blur(32px)}
+#home .hero h1{max-width:520px;font-size:clamp(29px,7.4vw,43px);letter-spacing:-.055em;line-height:1.08}
+#home .hero p{max-width:470px;color:#f4efffdd;font-size:13px;line-height:1.7}
+#home .hero .btn{min-height:44px;border-radius:14px;padding:10px 15px;box-shadow:0 6px 18px #24125b22}
+#home .hero .btn:not(:first-child){background:#ffffff16;border:1px solid #ffffff42;color:white;backdrop-filter:blur(12px)}
+#home .track{opacity:.75}
+.page:not(#profile) .head{margin:25px 0 13px;align-items:center}
+.page:not(#profile) .head h3{font-size:15px;letter-spacing:-.02em}
+.page:not(#profile) .head .btn{min-height:34px;padding:6px 11px;font-size:11px}
+#home .grid,#tools .grid{gap:11px}
+#home .card,#tools .card{position:relative;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-radius:19px;background:linear-gradient(145deg,#211c39,#17142a 72%);border:1px solid #ffffff12;box-shadow:0 8px 22px #0002;transition:transform .2s,border-color .2s,background .2s}
+#home .card:active,#tools .card:active{transform:scale(.975)}
+#home .card b,#tools .card b{display:grid;width:40px;height:40px;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--c,var(--accent)) 17%,transparent);font-size:23px}
+#home .card{font-size:13px;font-weight:650}
+#home .list{gap:9px}
+.page:not(#profile) .item{min-height:60px;padding:12px 13px;border-radius:15px;background:linear-gradient(120deg,#1d1931,#17142a);border:1px solid #ffffff10}
+.page:not(#profile) .item small{font-size:11px}
+.page:not(#profile) .btn{min-height:40px;border-radius:12px;padding:8px 13px;font-weight:650;transition:transform .16s,border-color .2s,filter .2s}
+.page:not(#profile) .btn:active{transform:scale(.97)}
+.page:not(#profile) .btn.primary{background:linear-gradient(120deg,#8064f5,#6248d4);border-color:#9b86ff66;box-shadow:0 7px 20px #7657ee30}
+#projects>.btn.primary{width:100%;min-height:48px;margin:2px 0 8px;border-radius:15px}
+#projects .item .btn{min-height:34px;padding:5px 10px;font-size:11px}
+.page:not(#profile) .empty{padding:22px 16px;border-radius:16px;background:#ffffff04;border-color:#ffffff20;font-size:12px}
+.page:not(#profile) .input,.page:not(#profile) input:not([type=checkbox]):not([type=file]),.page:not(#profile) select{min-height:44px;border-radius:13px;border:1px solid #ffffff18;background:#11101d;color:var(--text);outline:none}
+.page:not(#profile) .input:focus,.page:not(#profile) input:focus,.page:not(#profile) select:focus{border-color:#a58aff;box-shadow:0 0 0 3px #a58aff20}
+#spotify .row{margin-top:9px}
+#spotify .row .btn{flex:1}
+#spotify .file,#video .file,#photo .file{border:1px dashed #a58aff88;background:#a58aff0b;border-radius:15px;padding:17px}
+#library .item,#spotify .item{gap:10px}
+#settings .item{gap:12px}
+#settings .item>div{font-weight:600}
+#settings select{max-width:145px}
+#settings input[type=checkbox]{width:20px;height:20px;accent-color:#8c72f5}
+#about .card,#video .card,#photo .card,#motion .card{border-radius:20px;background:linear-gradient(145deg,#211c39,#17142a);border:1px solid #ffffff13;padding:19px}
+#about .card h2{font-size:19px;margin-bottom:8px}
+#about .card p,#video .card p,#photo .card p,#motion .card p{font-size:12px;line-height:1.7}
+#video video,#photo img{margin-top:12px;max-height:48vh;object-fit:contain;background:#08080e}
+#editor.page.active{border:0;border-radius:0;background:#0d0b18}
+#editor .ve-media-panel,#editor .ve-preview-panel,#editor .ve-inspector,#editor .ve-timeline-panel{border-color:#ffffff14;border-radius:17px;box-shadow:0 10px 28px #0002}
+#editor .ve-toolbar .btn,#editor .ve-back{border-radius:11px}
+#editor .ve-toolbar .btn.primary{background:linear-gradient(120deg,#8064f5,#6248d4)}
+#editor .ve-canvas-wrap{background:radial-gradient(ellipse at center,#191627,#08080e 75%)}
+#editor .ve-timeline-head{background:#17142a}
+#editor .ve-clip{border-radius:9px}
+#editor .ve-clip.selected{outline-color:#d8ceff}
+.nav{background:color-mix(in srgb,#17142a 90%,transparent);border-color:#ffffff16;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
+.nav button:not([data-page=profile]){min-height:52px;border-radius:14px;transition:color .2s,background .2s,transform .2s}
+.nav button:not([data-page=profile]).active{color:#f6f5fa;background:#a58aff18}
+.nav button:not([data-page=profile]):active{transform:scale(.94)}
+.nav button:not([data-page=profile]) svg{width:23px;height:23px}
+@media(min-width:900px){
+ .app>header{max-width:1180px;margin:0 auto 24px}
+ .page:not(#profile){max-width:1180px;margin-inline:auto}
+ #home .hero{min-height:250px}
+ #home .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #projects>.btn.primary{width:auto;min-width:190px}
+}
+@media(max-width:699px){
+ .app{padding:14px 13px calc(100px + env(safe-area-inset-bottom))}
+ .app>header{padding:7px 3px 14px;margin-bottom:15px}
+ #home .hero{min-height:205px;padding:23px 19px;border-radius:22px}
+ #home .hero p{max-width:290px;font-size:12px}
+ #home .hero .btn{font-size:11px;min-height:41px;padding:8px 11px}
+ #home .grid,#tools .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #home .card,#tools .card{min-height:103px;padding:13px;border-radius:16px}
+ #home .card b,#tools .card b{width:36px;height:36px;font-size:21px}
+ .page:not(#profile) .item{padding:10px;border-radius:14px}
+ #projects .item{flex-wrap:wrap}
+ #projects .item>div{flex-basis:100%}
+ #projects .item .btn{flex:1}
+ #spotify .row{gap:8px}
+ #spotify .row .btn{padding:8px 9px;font-size:11px}
+ .nav{min-height:66px;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+ .nav button:not([data-page=profile]){min-height:48px;gap:3px;font-size:10px}
+ .nav button:not([data-page=profile]) svg{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page:not(#profile),#home .card,#tools .card,.page:not(#profile) .btn,.nav button:not([data-page=profile]){animation:none!important;transition:none!important}
+}
+
+/* Account sign-in screen */
+body:has(> main){min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 12% 8%,#7657ee35,transparent 42%),radial-gradient(ellipse at 92% 90%,#37c8db20,transparent 40%),#0d0b18}
+body:has(> main) main{width:min(100%,440px)}
+body:has(> main) main>a{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px 4px;color:#c2b4ff;font-size:13px;font-weight:650}
+body:has(> main) main>.card{margin:0;padding:clamp(23px,6vw,34px);border:1px solid #ffffff1b;border-radius:26px;background:linear-gradient(145deg,#211c39eF,#151323f5);box-shadow:0 24px 70px #0007,inset 0 1px #ffffff14;backdrop-filter:blur(22px)}
+body:has(> main) main>.card h1{margin-bottom:20px;font-size:26px;letter-spacing:-.04em}
+body:has(> main) main>.card input{width:100%;min-height:48px;margin:7px 0;padding:12px 14px;border:1px solid #ffffff18;border-radius:13px;background:#0d0b18;color:#f6f5fa;outline:none}
+body:has(> main) main>.card input:focus{border-color:#a58aff;box-shadow:0 0 0 3px #a58aff20}
+body:has(> main) main>.card button{min-height:46px;margin:8px 0 0;border-radius:13px;background:linear-gradient(120deg,#8064f5,#6248d4);font-weight:700}
+body:has(> main) main>.card button.alt{background:#f7f5ff;color:#211b38}
+body:has(> main) main>.card button.link{min-height:38px;background:transparent;color:#c1b2ff}
+body:has(> main) #msg{margin-top:14px;font-size:12px}
+@media(max-width:480px){body:has(> main){padding:16px}body:has(> main) main>.card{border-radius:22px}}
+
+/* Create-project screen */
+body:has(.container){padding:clamp(13px,3vw,28px)}
+body:has(.container) .container{max-width:1120px}
+body:has(.container) .panel{border:1px solid #ffffff16;border-radius:21px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);box-shadow:0 14px 38px #0003;backdrop-filter:blur(16px)}
+body:has(.container) .back{width:44px;height:44px;border-radius:14px;background:#ffffff0a;border-color:#ffffff1b}
+body:has(.container) .top h1{font-size:clamp(29px,7vw,43px);letter-spacing:-.055em}
+body:has(.container) .subtitle{font-size:13px}
+body:has(.container) .field input,body:has(.container) .field select,body:has(.container) .dd-btn,body:has(.container) .dd-search{min-height:45px;border-radius:12px}
+body:has(.container) .chip,body:has(.container) .type-card{border-radius:14px;transition:transform .18s,border-color .18s,background .18s}
+body:has(.container) .chip:active,body:has(.container) .type-card:active{transform:scale(.97)}
+body:has(.container) .create{min-height:48px;border-radius:14px;background:linear-gradient(120deg,#8064f5,#6248d4);box-shadow:0 8px 24px #7657ee38}
+body:has(.container) .cancel{min-height:48px;border-radius:14px}
+body:has(.container) .canvas{border-radius:15px;box-shadow:0 12px 30px #0005}
+body:has(.container) .preview .panel{padding:16px}
+@media(max-width:760px){
+ body:has(.container){padding:12px}
+ body:has(.container) header{margin-bottom:20px}
+ body:has(.container) .top{align-items:flex-start;gap:12px}
+ body:has(.container) .layout{grid-template-columns:minmax(0,1fr);gap:13px}
+ body:has(.container) .preview{order:-1}
+ body:has(.container) .preview .panel{padding:12px}
+ body:has(.container) .canvas{max-height:34vh}
+ body:has(.container) .actions{position:sticky;bottom:8px;z-index:5;padding:9px;border:1px solid #ffffff18;border-radius:17px;background:#11101deF;backdrop-filter:blur(18px);box-shadow:0 10px 32px #0007}
+ body:has(.container) .actions button{flex:1}
+}
