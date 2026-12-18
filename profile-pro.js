@@ -81,6 +81,7 @@ import { auth, watchAuth, loadUserProfile, saveUserProfile } from "./firebase-co
           <button class="me-profile-row" onclick="location.href='akun.html'"><span>⇄</span><span><b>${signed?'Kelola login & keamanan':'Masuk atau buat akun'}</b><small>${safe(u?.email||'Sinkronkan akun dan proyek')}</small></span><span class="arrow">›</span></button>
         </div><p class="me-note">MOTION EFFECT · YOUR CREATIVE SPACE · ${signed?'CLOUD PROFILE':'LOCAL PROFILE'}</p>
       </div>`;
+    if(typeof window.renderSidebarProfile==="function")window.renderSidebarProfile();
   }
   function edit(){
     const u=readUser(),m=readMeta(),name=nameOf(u,m),avatar=avatarOf(u,m),banner=m.banner||"";
