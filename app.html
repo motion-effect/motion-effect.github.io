@@ -228,6 +228,7 @@ function renderProfile(){
   ?`<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">${user.photoURL?`<img src="${esc(user.photoURL)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:50%">`:`<span class="nav-avatar" style="width:72px;height:72px;flex-basis:72px;font-size:28px">${esc((user.displayName||user.email||'P').trim().charAt(0).toUpperCase())}</span>`}<div><h3>${esc(user.displayName||'Akun Motion Effect')}</h3><p>${esc(user.email||'Signed in')}</p></div></div><button class="btn primary" onclick="location.href='akun.html'">Kelola akun</button>`
   :`<h3>Welcome to Motion Effect</h3><p>Sign in to access your workspace.</p><button class="btn primary" onclick="location.href='akun.html'">Sign in</button>`;
 }
+window.renderSidebarProfile=renderSidebarProfile;
 renderSidebarProfile();
 let timer;
 function notify(m){const t=$('toast');t.textContent=window.MotionI18n.t(m);t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',2300)}
@@ -245,7 +246,7 @@ function navigate(page){
  if(page!=='editor'&&window.VideoEditor)window.VideoEditor.close();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='profile')renderProfile();
+ if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
  scrollTo(0,0);render();
 }
 window.addEventListener('storage',event=>{
