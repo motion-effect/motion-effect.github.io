@@ -1,7 +1,12 @@
-const CACHE_NAME = 'motion-effect-v11';
+const CACHE_NAME = 'motion-effect-v12';
 const APP_SHELL = [
   './',
   './index.html',
+  './features.html',
+  './gallery.html',
+  './downloads.html',
+  './site.css',
+  './versions.json',
   './app.html',
   './create-project.html',
   './akun.html',
