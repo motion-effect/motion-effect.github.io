@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const UPDATE_MANIFEST = './latest.json';
   const $ = id => document.getElementById(id);
   const status = $('releaseStatus');
   const summary = $('releaseSummary');
@@ -11,66 +10,76 @@
   const install = $('installPwa');
   const installHelp = $('installHelp');
 
-  function setStatus(message, isError = false) {
+  const setStatus = (message, error = false) => {
     if (!status) return;
     status.textContent = message;
-    status.classList.toggle('error', isError);
-  }
+    status.classList.toggle('error', error);
+  };
 
   function isOfficialApkUrl(value) {
     try {
       const url = new URL(value);
       return url.protocol === 'https:' &&
         url.hostname === 'github.com' &&
-        url.pathname.startsWith('/motion-effect/Motion-effect-android/releases/download/');
-    } catch (_) {
+        url.pathname.startsWith('/motion-effect/Motion-effect-android/releases/download/') &&
+        url.pathname.toLowerCase().endsWith('.apk');
+    } catch {
       return false;
     }
   }
 
   function formatDate(value) {
-    if (!value) return '—';
+    if (!value) return 'Belum dirilis';
     const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) return '—';
+    if (Number.isNaN(parsed.getTime())) return 'Belum dirilis';
     return new Intl.DateTimeFormat('id-ID', {
       day: 'numeric', month: 'short', year: 'numeric'
     }).format(parsed);
   }
 
-  async function loadLatestRelease() {
+  function showWebFallback() {
+    if (summary) summary.textContent = 'APK Android belum tersedia. Kamu tetap bisa mulai menggunakan Web Studio.';
+    if (download) {
+      download.removeAttribute('download');
+      download.href = './app.html';
+      download.textContent = 'Open Web Studio ↗';
+    }
+  }
+
+  async function loadAndroidRelease() {
     try {
-      const response = await fetch(UPDATE_MANIFEST, {
+      const response = await fetch('./latest.json', {
         cache: 'no-store',
         headers: { Accept: 'application/json' }
       });
-      if (!response.ok) throw new Error('Update manifest unavailable');
+      if (!response.ok) throw new Error('Release metadata unavailable');
 
       const release = await response.json();
-      version.textContent = 'Versi: ' + (release.version || 'belum dirilis');
-      date.textContent = 'Update: ' + formatDate(release.publishedAt);
+      if (version) version.textContent = 'Versi: ' + (release.version || 'belum tersedia');
+      if (date) date.textContent = 'Update: ' + formatDate(release.publishedAt);
 
-      if (release.available && isOfficialApkUrl(release.apkUrl)) {
-        summary.textContent = 'Motion Effect Android versi terbaru sudah tersedia.';
-        download.href = release.apkUrl;
-        download.textContent = '↓ Download APK';
-        download.setAttribute('download', release.apkName || 'Motion-Effect.apk');
-        setStatus((release.apkName || 'APK Android') + ' · ' +
-          (release.apkSize ? (release.apkSize / 1048576).toFixed(1) + ' MB' : 'siap diunduh'));
+      if (release.available === true && isOfficialApkUrl(release.apkUrl)) {
+        if (summary) summary.textContent = 'Versi Android terbaru siap diunduh dan dipasang.';
+        if (download) {
+          download.href = release.apkUrl;
+          download.textContent = '↓ Download APK';
+          download.setAttribute('download', release.apkName || 'Motion-Effect.apk');
+          download.setAttribute('rel', 'noopener noreferrer');
+        }
+        const size = release.apkSize
+          ? (release.apkSize / 1048576).toFixed(1) + ' MB'
+          : 'Ukuran file tidak diketahui';
+        setStatus((release.apkName || 'Motion Effect APK') + ' · ' + size);
       } else {
-        summary.textContent = 'APK Android belum tersedia. Kamu tetap bisa menggunakan versi web.';
-        download.removeAttribute('download');
-        download.href = './app.html';
-        download.textContent = 'Buka versi web ↗';
-        setStatus('Versi Android akan muncul otomatis setelah rilis APK dipublikasikan.');
+        showWebFallback();
+        setStatus('APK Android belum dipublikasikan. Link download akan aktif setelah rilis tersedia.');
       }
     } catch (error) {
-      console.warn('Motion Effect update metadata unavailable:', error);
-      summary.textContent = 'Informasi versi belum dapat dimuat saat ini.';
-      version.textContent = 'Versi: tidak tersedia';
-      date.textContent = 'Update: —';
-      download.href = './app.html';
-      download.textContent = 'Buka versi web ↗';
-      setStatus('Tidak dapat memeriksa informasi versi. Versi web tetap bisa digunakan.', true);
+      console.warn('Motion Effect Android release check failed:', error);
+      if (version) version.textContent = 'Versi: tidak tersedia';
+      if (date) date.textContent = 'Update: —';
+      showWebFallback();
+      setStatus('Gagal memeriksa versi Android. Web Studio tetap bisa digunakan.', true);
     }
   }
 
@@ -78,14 +87,16 @@
     install.addEventListener('click', async () => {
       if (window.PWA && typeof window.PWA.install === 'function') {
         const installed = await window.PWA.install();
-        installHelp.textContent = installed
-          ? 'Permintaan pemasangan diterima. Ikuti petunjuk dari browser.'
-          : 'Buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”.';
-      } else {
-        installHelp.textContent = 'Buka halaman ini melalui Chrome Android, lalu pilih menu (⋮) → “Install app” atau “Tambahkan ke layar utama”.';
+        if (installHelp) {
+          installHelp.textContent = installed
+            ? 'Permintaan pemasangan diterima. Ikuti petunjuk browser.'
+            : 'Buka menu browser lalu pilih Install app atau Tambahkan ke layar utama.';
+        }
+      } else if (installHelp) {
+        installHelp.textContent = 'Buka menu browser lalu pilih Install app atau Tambahkan ke layar utama.';
       }
     });
   }
 
-  loadLatestRelease();
+  loadAndroidRelease();
 })();
