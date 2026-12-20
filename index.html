@@ -3,93 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0d0b18">
-  <title>Motion Effect — Download Android App</title>
-  <meta name="description" content="Download Motion Effect for Android. Create, edit, and bring your ideas to life.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Motion Effect — creative video editing, motion graphics, and visual projects in one workspace.">
+  <meta property="og:title" content="Motion Effect — Create in Motion">
+  <meta property="og:description" content="Tempat ide kreatif bergerak. Download Motion Effect untuk Android atau gunakan langsung di web.">
+  <meta property="og:image" content="https://motion-effect.github.io/assets/logo-neon.png">
+  <title>Motion Effect — Create in Motion</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    :root{color-scheme:dark;--bg:#090711;--panel:#151128;--line:#30294d;--text:#f7f5ff;--muted:#aaa5c2;--purple:#9e79ff;--cyan:#55dbff;--pink:#ff72d2}
-    body{min-height:100vh;background:radial-gradient(circle at 20% 10%,#462b9c55,transparent 34%),radial-gradient(circle at 90% 80%,#006b8f55,transparent 35%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-    header{height:82px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}
-    .brand img{width:42px;height:42px;border-radius:13px}
-    .brand span{color:var(--purple)}
-    .nav-link{color:var(--muted);font-size:14px}
-    .hero{min-height:calc(100vh - 82px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:64px;padding:46px 0 90px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #9e79ff55;border-radius:999px;background:#9e79ff14;color:#d9ccff;font-size:12px;font-weight:700}
-    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.055em;margin:22px 0 20px}
-    h1 span{background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}
-    .lead{max-width:650px;color:var(--muted);font-size:clamp(17px,2vw,21px)}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-    .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:12px 20px;border:1px solid var(--line);border-radius:16px;background:#ffffff0a;color:var(--text);font-weight:750;cursor:pointer}
-    .btn.primary{border:0;background:linear-gradient(120deg,#7657ee,#6d55e9);box-shadow:0 16px 45px #7657ee55}
-    .btn:hover{transform:translateY(-2px)}
-    .note{margin-top:14px;color:var(--muted);font-size:12px}
-    .phone{position:relative;display:grid;place-items:center;min-height:520px}
-    .phone:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:linear-gradient(135deg,#9e79ff55,#55dbff33,#ff72d255);filter:blur(60px)}
-    .app-card{position:relative;width:min(390px,92vw);padding:18px;border:1px solid #ffffff24;border-radius:38px;background:#ffffff10;box-shadow:0 30px 100px #0008;backdrop-filter:blur(22px)}
-    .app-card img{display:block;width:100%;aspect-ratio:1;border-radius:25px}
-    .app-card p{padding:16px 8px 8px;text-align:center;color:var(--muted);font-size:13px}
-    .info{padding:90px 0;border-top:1px solid #ffffff10}
-    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-    h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.035em}
-    .info p{color:var(--muted);margin-top:16px}
-    .steps{display:grid;gap:12px}
-    .step{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#ffffff08}
-    .step b{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:11px;background:#9e79ff22;color:#d9ccff}
-    footer{padding:28px 0 42px;color:var(--muted);font-size:13px;text-align:center}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:20px;padding-top:28px}.phone{min-height:390px}.app-card{width:min(340px,90vw)}.info-grid{grid-template-columns:1fr}.phone:before{width:330px;height:330px}}
+    :root{color-scheme:dark;--bg:#090711;--panel:#151126;--line:#ffffff16;--text:#f8f6ff;--muted:#aaa5bd;--purple:#9e79ff;--cyan:#55dbff;--pink:#ff72d2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#6336c333,transparent 34%),radial-gradient(ellipse at 92% 48%,#087e9b24,transparent 36%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0b}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em;font-size:14px}.brand img{width:40px;height:40px;border-radius:12px;object-fit:cover}.brand em{font-style:normal;color:var(--purple)}.nav{display:flex;align-items:center;gap:26px;color:var(--muted);font-size:13px}.nav a:hover{color:white}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:52px;padding:70px 0 82px}.tag{display:inline-flex;align-items:center;gap:9px;border:1px solid #a887ff55;background:#a887ff12;color:#ddd0ff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.13em}.dot{width:7px;height:7px;border-radius:50%;background:#69e6b1;box-shadow:0 0 13px #69e6b1}.hero h1{font-size:clamp(54px,7.8vw,92px);line-height:.94;letter-spacing:-.075em;margin:24px 0 22px}.gradient{background:linear-gradient(100deg,#b99aff 0%,#71dfff 52%,#f58bd9 100%);background-clip:text;-webkit-background-clip:text;color:transparent}.lead{max-width:580px;color:var(--muted);font-size:clamp(16px,1.8vw,19px);line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 19px;border-radius:14px;border:1px solid var(--line);background:#ffffff08;color:white;font-weight:750;font-size:14px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#ffffff35}.btn.primary{border:0;background:linear-gradient(110deg,#8b65f5,#6d63eb);box-shadow:0 12px 36px #7657ee45}.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}.small-note{margin-top:14px;color:#89839e;font-size:12px;max-width:520px}
+    .visual{position:relative;display:grid;place-items:center;min-height:470px}.orb{position:absolute;width:360px;height:360px;border-radius:50%;background:conic-gradient(from 30deg,#9e79ff88,#55dbff66,#ff72d277,#9e79ff88);filter:blur(48px);opacity:.65}.preview{position:relative;width:min(390px,100%);padding:20px;border:1px solid #ffffff27;border-radius:34px;background:linear-gradient(145deg,#ffffff19,#ffffff05);box-shadow:0 35px 100px #0009;backdrop-filter:blur(24px)}.preview img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:23px}.preview-foot{display:flex;align-items:center;justify-content:space-between;padding:17px 3px 2px}.preview-foot strong{font-size:14px}.preview-foot span{font-size:11px;color:var(--muted)}
+    .download{padding:26px 0 82px}.download-card{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:30px;border:1px solid #ffffff1c;border-radius:25px;background:linear-gradient(120deg,#21183b,#111322 65%,#10202a);box-shadow:0 24px 70px #0005}.kicker{font-size:10px;letter-spacing:.16em;color:#b9a4ff;font-weight:850}.download-card h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin:7px 0}.download-card p{color:var(--muted);margin:0}.release-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.release-status{font-size:12px;color:#b6b0c9;margin-top:12px}.release-status.error{color:#ffc1cb}.release-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.pill{border:1px solid #ffffff19;border-radius:999px;padding:4px 9px;color:#c7c1d8;font-size:11px}
+    .features{padding:70px 0 86px;border-top:1px solid #ffffff0c}.section-head{max-width:650px;margin-bottom:30px}.section-head h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;line-height:1.06;margin:8px 0}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:22px;border:1px solid var(--line);border-radius:19px;background:#ffffff06}.feature-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#9e79ff20;color:#d4c4ff;font-size:18px}.feature h3{font-size:16px;margin:16px 0 6px}.feature p{font-size:13px;color:var(--muted);margin:0}
+    .install{padding:0 0 78px}.install-box{padding:28px;border:1px solid var(--line);border-radius:22px;background:#ffffff06;display:flex;align-items:center;justify-content:space-between;gap:24px}.install-box h3{margin:0 0 5px;font-size:19px}.install-box p{margin:0;color:var(--muted);font-size:13px}.install-help{margin-top:12px;color:#aaa1c0;font-size:12px;min-height:20px}
+    footer{border-top:1px solid #ffffff0c;padding:25px 0 36px;color:#858097;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:8px;padding:55px 0 45px;min-height:auto}.visual{min-height:370px}.preview{width:min(320px,88vw)}.orb{width:290px;height:290px}.download-card{grid-template-columns:1fr}.release-actions{justify-content:flex-start}.grid{grid-template-columns:1fr}.install-box{align-items:flex-start;flex-direction:column}.nav{gap:14px}.nav a:first-child{display:none}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="./"><img src="assets/logo-neon.png" alt="Motion Effect"><span>MOTION EFFECT.</span></a>
-      <a class="nav-link" href="https://motion-effect.github.io/Motion-Effect-App/app.html">Open app ↗</a>
+      <a class="brand" href="./"><img src="./assets/logo-neon.png" alt=""><span>MOTION <em>EFFECT.</em></span></a>
+      <nav class="nav" aria-label="Navigasi"><a href="#features">Fitur</a><a href="#download">Download</a><a href="./app.html">Buka Editor ↗</a></nav>
     </header>
-
     <main>
       <section class="hero">
         <div>
-          <span class="eyebrow">ANDROID APK · DEKSTOP APP</span>
-          <h1>Your ideas.<br><span>In motion.</span></h1>
-          <p class="lead">Motion Effect adalah aplikasi kreatif untuk mengedit video, foto, dan motion graphics langsung dari Android. Instal sekali, lalu aplikasi bisa memperbarui dirinya tanpa instal ulang.</p>
+          <span class="tag"><i class="dot"></i> CREATIVE EDITING WORKSPACE</span>
+          <h1>Your ideas.<br><span class="gradient">In motion.</span></h1>
+          <p class="lead">Satu ruang kreatif untuk mengolah video, foto, dan motion graphics. Wujudkan ide, susun proyek, dan buat visual bergerak dengan Motion Effect.</p>
           <div class="actions">
-            <button class="btn primary" data-pwa-install hidden onclick="window.PWA.install()">Download / Install Android</button>
-            <a class="btn" href="https://motion-effect.github.io/Motion-Effect-App/app.html">Buka aplikasi web</a>
+            <a class="btn primary" href="#download">↓ &nbsp; Download Motion Effect</a>
+            <a class="btn" href="./app.html">Buka versi web ↗</a>
           </div>
-          <p class="note">Di Android Chrome: pilih “Install app” atau menu browser → Install app.</p>
+          <p class="small-note">Pilih versi Android yang tersedia atau gunakan editor langsung melalui browser. Status file unduhan diperbarui otomatis dari GitHub Releases.</p>
         </div>
-        <div class="phone">
-          <div class="app-card">
-            <img src="assets/logo-neon.png" alt="Motion Effect neon logo">
-            <p>Motion Effect · Android APK</p>
+        <div class="visual"><div class="orb"></div><div class="preview"><img src="./assets/logo-neon.png" alt="Logo Motion Effect"><div class="preview-foot"><strong>MOTION EFFECT</strong><span>CREATE · EDIT · MOTION</span></div></div></div>
+      </section>
+      <section class="download" id="download">
+        <div class="download-card">
+          <div>
+            <span class="kicker">GET THE APP</span>
+            <h2>Mulai berkarya dengan Motion Effect.</h2>
+            <p id="releaseSummary">Memeriksa versi aplikasi terbaru…</p>
+            <div class="release-meta"><span class="pill" id="releaseVersion">Versi: memeriksa</span><span class="pill" id="releaseDate">Update: —</span></div>
+            <div class="release-status" id="releaseStatus" role="status" aria-live="polite">Menghubungkan ke GitHub Releases…</div>
+          </div>
+          <div class="release-actions">
+            <a class="btn primary" id="apkDownload" href="https://github.com/motion-effect/Motion-effect-android/releases" target="_blank" rel="noopener">Lihat unduhan ↗</a>
+            <a class="btn" href="https://github.com/motion-effect/Motion-effect-android" target="_blank" rel="noopener">Source code</a>
           </div>
         </div>
       </section>
-
-      <section class="info">
-        <div class="info-grid">
-          <div>
-            <h2>Semua fitur ada di aplikasi.</h2>
-            <p>Website ini hanya berisi informasi dan tombol instal. Editor, proyek, media, akun, dan semua fitur kreatif berjalan di dalam aplikasi Motion Effect.</p>
-          </div>
-          <div class="steps">
-            <div class="step"><b>1</b><div><strong>Install di Android</strong><p>Gunakan Chrome Android dan pilih tombol instal.</p></div></div>
-            <div class="step"><b>2</b><div><strong>Buka dari home screen</strong><p>Aplikasi berjalan seperti app native tanpa bar browser.</p></div></div>
-            <div class="step"><b>3</b><div><strong>Update otomatis</strong><p>Versi baru dipasang dari aplikasi tanpa instal ulang.</p></div></div>
-          </div>
+      <section class="features" id="features">
+        <div class="section-head"><span class="kicker">BUILT FOR CREATORS</span><h2>Tools untuk ide yang bergerak.</h2><p>Motion Effect dirancang sebagai workspace kreatif yang terus berkembang.</p></div>
+        <div class="grid">
+          <article class="feature"><div class="feature-icon">◈</div><h3>Video & Motion</h3><p>Bangun komposisi visual, atur layer, dan kembangkan proyek motion.</p></article>
+          <article class="feature"><div class="feature-icon">▧</div><h3>Project Workspace</h3><p>Kelola proyek kreatif dan lanjutkan pekerjaanmu dalam satu tempat.</p></article>
+          <article class="feature"><div class="feature-icon">✦</div><h3>Creative Tools</h3><p>Ruang untuk mengembangkan workflow editing video dan visual.</p></article>
+        </div>
+      </section>
+      <section class="install">
+        <div class="install-box">
+          <div><h3>Gunakan sebagai aplikasi di Android</h3><p>Jika APK native belum tersedia, kamu tetap bisa memasang versi web dari Chrome.</p><div class="install-help" id="installHelp" role="status" aria-live="polite">Pemasangan tersedia pada browser yang mendukung PWA.</div></div>
+          <button class="btn" id="installPwa" type="button">＋ Install versi web</button>
         </div>
       </section>
     </main>
+    <footer><span>© 2026 Motion Effect. All rights reserved.</span><span><a href="https://github.com/motion-effect">GitHub</a> · <a href="./app.html">Open editor</a></span></footer>
   </div>
-  <footer>© 2026 Motion Effect. All rights reserved.</footer>
-  <script src="pwa.js"></script>
+  <script src="./pwa.js"></script>
+  <script src="./download.js"></script>
 </body>
 </html>
