@@ -1,10 +1,8 @@
 (() => {
   'use strict';
 
-  const RELEASE_API = 'https://api.github.com/repos/motion-effect/Motion-effect-android/releases/latest';
-  const RELEASES_PAGE = 'https://github.com/motion-effect/Motion-effect-android/releases';
+  const UPDATE_MANIFEST = './latest.json';
   const $ = id => document.getElementById(id);
-
   const status = $('releaseStatus');
   const summary = $('releaseSummary');
   const version = $('releaseVersion');
@@ -21,60 +19,47 @@
 
   function formatDate(value) {
     if (!value) return '—';
-    const dateValue = new Date(value);
-    if (Number.isNaN(dateValue.getTime())) return '—';
+    const parsed = new Date(value);
+    if (Number.isNaN(parsed.getTime())) return '—';
     return new Intl.DateTimeFormat('id-ID', {
       day: 'numeric', month: 'short', year: 'numeric'
-    }).format(dateValue);
+    }).format(parsed);
   }
 
   async function loadLatestRelease() {
     try {
-      const response = await fetch(RELEASE_API, {
-        headers: { Accept: 'application/vnd.github+json' },
-        cache: 'no-store'
+      const response = await fetch(UPDATE_MANIFEST, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
       });
-
-      if (response.status === 404) {
-        summary.textContent = 'Belum ada APK native yang dipublikasikan. Kamu tetap bisa memakai versi web.';
-        version.textContent = 'Versi: belum dirilis';
-        date.textContent = 'Update: —';
-        download.textContent = 'Lihat halaman rilis ↗';
-        download.href = RELEASES_PAGE;
-        setStatus('APK Android akan muncul otomatis di sini setelah rilis GitHub pertama diterbitkan.');
-        return;
-      }
-
-      if (!response.ok) throw new Error('GitHub API returned ' + response.status);
+      if (!response.ok) throw new Error('Update manifest unavailable');
 
       const release = await response.json();
-      const apk = (release.assets || []).find(asset =>
-        asset.name && asset.name.toLowerCase().endsWith('.apk') && asset.browser_download_url
-      );
+      version.textContent = 'Versi: ' + (release.version || 'belum dirilis');
+      date.textContent = 'Update: ' + formatDate(release.publishedAt);
 
-      version.textContent = 'Versi: ' + (release.tag_name || release.name || 'terbaru');
-      date.textContent = 'Update: ' + formatDate(release.published_at);
-
-      if (apk) {
-        summary.textContent = release.name || 'Versi Android terbaru Motion Effect tersedia.';
-        download.href = apk.browser_download_url;
+      if (release.available && release.apkUrl && /^https:\/\//i.test(release.apkUrl)) {
+        summary.textContent = 'Motion Effect Android versi terbaru sudah tersedia.';
+        download.href = release.apkUrl;
         download.textContent = '↓ Download APK';
-        download.setAttribute('download', apk.name);
-        setStatus(apk.name + ' · ' + (apk.size ? (apk.size / 1048576).toFixed(1) + ' MB' : 'ukuran tidak diketahui'));
+        download.setAttribute('download', release.apkName || 'Motion-Effect.apk');
+        setStatus((release.apkName || 'APK Android') + ' · ' +
+          (release.apkSize ? (release.apkSize / 1048576).toFixed(1) + ' MB' : 'siap diunduh'));
       } else {
-        summary.textContent = release.name || 'Rilis terbaru ditemukan, tetapi belum menyertakan file APK.';
-        download.href = release.html_url || RELEASES_PAGE;
-        download.textContent = 'Lihat detail rilis ↗';
-        setStatus('Rilis GitHub belum memiliki lampiran .apk. Gunakan versi web sementara.');
+        summary.textContent = 'APK Android belum tersedia. Kamu tetap bisa menggunakan versi web.';
+        download.removeAttribute('download');
+        download.href = './app.html';
+        download.textContent = 'Buka versi web ↗';
+        setStatus('Versi Android akan muncul otomatis setelah rilis APK dipublikasikan.');
       }
     } catch (error) {
-      console.warn('Motion Effect release lookup failed:', error);
+      console.warn('Motion Effect update metadata unavailable:', error);
       summary.textContent = 'Informasi versi belum dapat dimuat saat ini.';
       version.textContent = 'Versi: tidak tersedia';
       date.textContent = 'Update: —';
-      download.href = RELEASES_PAGE;
-      download.textContent = 'Buka GitHub Releases ↗';
-      setStatus('Gagal memeriksa rilis. Kamu masih bisa membuka halaman GitHub Releases.', true);
+      download.href = './app.html';
+      download.textContent = 'Buka versi web ↗';
+      setStatus('Tidak dapat memeriksa informasi versi. Versi web tetap bisa digunakan.', true);
     }
   }
 
@@ -84,7 +69,7 @@
         const installed = await window.PWA.install();
         installHelp.textContent = installed
           ? 'Permintaan pemasangan diterima. Ikuti petunjuk dari browser.'
-          : 'Jika tombol pemasangan tidak muncul: buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”.';
+          : 'Buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”.';
       } else {
         installHelp.textContent = 'Buka halaman ini melalui Chrome Android, lalu pilih menu (⋮) → “Install app” atau “Tambahkan ke layar utama”.';
       }
