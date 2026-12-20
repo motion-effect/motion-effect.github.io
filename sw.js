@@ -1,4 +1,4 @@
-const CACHE_NAME = 'motion-effect-v7';
+const CACHE_NAME = 'motion-effect-v8';
 const APP_SHELL = [
   './',
   './index.html',
@@ -45,6 +45,7 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/latest.json')) return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
