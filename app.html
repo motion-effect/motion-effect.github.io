@@ -127,7 +127,7 @@ body.no-motion *{animation:none!important}
  <div class="list">
   <div class="item"><div>Appearance</div><span class="theme-value">Dark</span></div>
   <label class="item"><div>Language</div><select id="languageSelect" onchange="save('me_language',this.value)"><option value="id">Indonesia</option><option value="en">English</option></select></label>
-  <label class="item"><div>Interface animations</div><input type="checkbox" id="anim" onchange="save('me_animations',this.checked?'on':'off')"></label>
+  <div class="item"><div>Interface animations<small>Premium motion is always enabled</small></div><span class="theme-value">Always On</span></div>
   <div class="item"><div>About</div><button class="btn" onclick="navigate('about')">View details</button></div>
  </div>
 </section>
@@ -281,8 +281,8 @@ function applySettings(){
  localStorage.setItem('me_theme','dark');
  document.body.classList.remove('light');
  $('languageSelect').value=localStorage.getItem('me_language')||'id';
- $('anim').checked=localStorage.getItem('me_animations')!=='off';
- document.body.classList.toggle('no-motion',!$('anim').checked);
+ localStorage.setItem('me_animations','on');
+ document.body.classList.remove('no-motion');
 }
 function save(k,v){if(k==='me_theme')return;localStorage.setItem(k,v);applySettings();notify('Pengaturan disimpan.')}
 
