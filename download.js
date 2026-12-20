@@ -7,9 +7,9 @@
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function render(id,items,validator,emptyText){
     const host=$(id); if(!host)return;
-    const valid=(Array.isArray(items)?items:[]).filter(item=>validator(item.url));
-    if(!valid.length){host.innerHTML='<div class="empty">'+emptyText+'</div>';return;}
-    host.innerHTML=valid.map(item=>'<div class="version"><div><b>'+escapeHTML(item.version||'Release')+'</b><small>'+escapeHTML(date(item.publishedAt))+' · '+escapeHTML(item.name||'Installer')+'</small></div><a class="btn primary" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer">↓ Download</a></div>').join('');
+    const valid=(Array.isArray(items)?items:[]).filter(item=>item&&validator(item.url));
+    if(!valid.length){host.innerHTML='<div class="empty-state">'+emptyText+'</div>';return;}
+    host.innerHTML=valid.map(item=>'<div class="version-row"><div><b>'+escapeHTML(item.version||'Release')+'</b><small>'+escapeHTML(date(item.publishedAt))+' · '+escapeHTML(item.name||'Installer')+'</small></div><a class="btn primary small" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer">↓ Download</a></div>').join('');
   }
   async function init(){
     try{
@@ -17,15 +17,15 @@
       if(!response.ok)throw new Error('Versi tidak dapat dimuat');
       const data=await response.json();
       const android=(data.android||[]).filter(x=>x.prerelease!==true);
-      const windows=(data.windows||[]);
+      const windows=data.windows||[];
       render('androidVersions',android,apkOK,'Belum ada APK Android yang dipublikasikan.');
       render('windowsVersions',windows,winOK,'Versi Windows belum dipublikasikan.');
       if($('androidState'))$('androidState').textContent=android.some(x=>apkOK(x.url))?'RELEASES AVAILABLE':'NOT RELEASED';
       if($('windowsState'))$('windowsState').textContent=windows.some(x=>winOK(x.url))?'RELEASES AVAILABLE':'IN DEVELOPMENT';
     }catch(error){
       console.warn('Release history unavailable',error);
-      if($('androidVersions'))$('androidVersions').innerHTML='<div class="empty">Gagal memuat riwayat rilis. Coba muat ulang halaman.</div>';
-      if($('windowsVersions'))$('windowsVersions').innerHTML='<div class="empty">Data rilis Windows belum tersedia.</div>';
+      if($('androidVersions'))$('androidVersions').innerHTML='<div class="empty-state">Gagal memuat riwayat rilis. Coba muat ulang halaman.</div>';
+      if($('windowsVersions'))$('windowsVersions').innerHTML='<div class="empty-state">Data rilis Windows belum tersedia.</div>';
       if($('androidState'))$('androidState').textContent='UNAVAILABLE';
     }
   }
