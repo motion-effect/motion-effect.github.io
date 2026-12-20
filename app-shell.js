@@ -33,22 +33,28 @@
   window.AppShell = { closeSidebar: () => setSidebarOpen(false) };
 
   const splash = document.getElementById('startupSplash');
+  if (!splash) return;
+
   let dismissed = false;
   let fallbackTimer;
-  function dismissSplash(force) {
+
+  function dismissSplash(force = false) {
     if (dismissed) return;
     dismissed = true;
     clearTimeout(fallbackTimer);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || localStorage.getItem('me_animations') === 'off';
-    const delay = force || reduced ? 0 : 1050;
-    setTimeout(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const delay = force || reduced ? 0 : 180;
+
+    window.setTimeout(() => {
       if (!splash.isConnected) return;
       splash.classList.add('is-leaving');
-      setTimeout(() => splash.remove(), 520);
+      window.setTimeout(() => splash.remove(), reduced ? 180 : 650);
     }, delay);
   }
-  if (document.readyState === 'complete') dismissSplash(false);
-  else window.addEventListener('load', () => dismissSplash(false), { once: true });
-  fallbackTimer = setTimeout(() => dismissSplash(true), 2600);
+
+  if (document.readyState === 'complete') dismissSplash();
+  else window.addEventListener('load', () => dismissSplash(), { once: true });
+
+  // Safety fallback: avoid blocking the app indefinitely.
+  fallbackTimer = window.setTimeout(() => dismissSplash(true), 10000);
 })();
