@@ -1,4 +1,4 @@
-.startup-splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#211943 0,#100d20 42%,#08070f 100%);color:#f6f5fa;animation:splash-safety-dismiss .4s 3.5s forwards}
+.startup-splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#211943 0,#100d20 42%,#08070f 100%);color:#f6f5fa;animation:none;opacity:1;visibility:visible;transition:opacity .58s cubic-bezier(.22,1,.36,1),filter .58s cubic-bezier(.22,1,.36,1),transform .58s cubic-bezier(.22,1,.36,1)}
 .splash-aura{position:absolute;width:min(78vw,720px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 25deg,transparent,#7657ee44,#43d5e644,#ff6ec744,transparent);filter:blur(70px);opacity:.56;animation:splash-aura 8s linear infinite}
 .splash-content{position:relative;display:flex;flex-direction:column;align-items:center;width:min(84vw,440px);animation:splash-enter .8s cubic-bezier(.2,.8,.2,1) both}
 .splash-mark{position:relative;width:76px;height:76px;margin-bottom:20px;border:1px solid #ffffff30;border-radius:24px;background:linear-gradient(145deg,#ffffff1b,#ffffff05);box-shadow:0 12px 70px #8b6cff44,inset 0 1px #ffffff38;backdrop-filter:blur(18px);transform:rotate(-8deg)}
@@ -18,7 +18,7 @@
 .splash-timeline b{top:3px;left:47%;width:2px;height:36px;border-radius:0;background:#fff;box-shadow:0 0 12px #fff;animation:splash-playhead 1.7s ease-in-out infinite alternate}
 .splash-progress{width:72%;height:3px;margin-top:19px;overflow:hidden;border-radius:5px;background:#ffffff16}
 .splash-progress span{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7657ee,#67d8ff,#ffc857);box-shadow:0 0 14px #9f82ff;animation:splash-progress 1.35s cubic-bezier(.4,0,.2,1) forwards}
-.startup-splash.is-leaving{animation:splash-exit .48s cubic-bezier(.4,0,.2,1) forwards}
+.startup-splash.is-leaving{opacity:0;visibility:hidden;filter:blur(24px);transform:scale(1.045);pointer-events:none}
 
 .nav{isolation:isolate;border-color:#ffffff12;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);box-shadow:0 12px 40px #0003}
 .nav button{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;transition:color .28s ease,background .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
@@ -107,4 +107,20 @@
 @media(prefers-reduced-motion:reduce){
  .startup-splash,.splash-aura,.splash-content,.splash-timeline i,.splash-timeline b,.splash-progress span{animation-duration:.01ms!important;animation-iteration-count:1!important}
  .nav,.nav button,.nav button::before,.nav button::after,.nav-toggle,.nav-toggle span,body.desktop-layout,body.desktop-layout .app{transition-duration:.01ms!important;transition-delay:0ms!important}
+}
+
+
+/* MOTION EFFECT — ALWAYS-ON LIQUID MOTION */
+.page.active{animation:me-page-arrive .52s cubic-bezier(.22,1,.36,1) both}
+@keyframes me-page-arrive{
+ from{opacity:0;filter:blur(13px);transform:translate3d(0,10px,0) scale(.992)}
+ to{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
+}
+.startup-splash .splash-content,.startup-splash .splash-aura,
+.startup-splash .splash-timeline i,.startup-splash .splash-timeline b,
+.startup-splash .splash-progress span{will-change:transform,opacity,filter}
+.nav button,.nav-toggle,.nav-toggle-mark span{transition-timing-function:cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){
+ .page.active{animation:none!important;filter:none!important;transform:none!important}
+ .startup-splash{transition:opacity .15s ease!important;filter:none!important;transform:none!important}
 }
