@@ -1,4 +1,4 @@
-const CACHE_NAME = 'motion-effect-v6';
+const CACHE_NAME = 'motion-effect-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   './offline.html',
   './manifest.webmanifest',
   './pwa.js',
+  './download.js',
   './app-shell.css',
   './profile-pro.css',
   './profile-pro.js',
