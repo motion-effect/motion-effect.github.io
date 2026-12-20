@@ -17,6 +17,17 @@
     status.classList.toggle('error', isError);
   }
 
+  function isOfficialApkUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' &&
+        url.hostname === 'github.com' &&
+        url.pathname.startsWith('/motion-effect/Motion-effect-android/releases/download/');
+    } catch (_) {
+      return false;
+    }
+  }
+
   function formatDate(value) {
     if (!value) return '—';
     const parsed = new Date(value);
@@ -38,7 +49,7 @@
       version.textContent = 'Versi: ' + (release.version || 'belum dirilis');
       date.textContent = 'Update: ' + formatDate(release.publishedAt);
 
-      if (release.available && release.apkUrl && /^https:\/\//i.test(release.apkUrl)) {
+      if (release.available && isOfficialApkUrl(release.apkUrl)) {
         summary.textContent = 'Motion Effect Android versi terbaru sudah tersedia.';
         download.href = release.apkUrl;
         download.textContent = '↓ Download APK';
