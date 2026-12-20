@@ -2,17 +2,6 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const primary = $('primaryDownload');
-  const primaryStatus = $('primaryStatus');
-  const intro = $('downloadIntro');
-  const detected = $('detectedPlatform');
-  const mainVersion = $('mainVersion');
-  const androidMeta = $('androidOptionMeta');
-  const androidOption = $('androidOptionDownload');
-  const toggle = $('otherVersions');
-  const panel = $('otherVersionsPanel');
-  const install = $('installPwa');
-  const installHelp = $('installHelp');
 
   function isOfficialApkUrl(value) {
     try {
@@ -34,23 +23,27 @@
     } catch { return false; }
   }
 
-  function getPlatform() {
-    const ua = navigator.userAgent || '';
-    if (/android/i.test(ua)) return 'android';
-    if (/windows/i.test(ua)) return 'windows';
-    return 'web';
+  function formatDate(value) {
+    if (!value) return 'RELEASE DATE —';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'RELEASE DATE —';
+    return 'RELEASE ' + new Intl.DateTimeFormat('id-ID', {
+      day: 'numeric', month: 'short', year: 'numeric'
+    }).format(date).toUpperCase();
   }
 
-  function setUnavailableLink(link, label) {
+  function disableDownload(id, label) {
+    const link = $(id);
     if (!link) return;
-    link.removeAttribute('download');
-    link.href = './app.html';
+    link.href = '#download';
     link.textContent = label;
     link.setAttribute('aria-disabled', 'true');
     link.setAttribute('tabindex', '-1');
+    link.removeAttribute('download');
   }
 
-  function setAvailableLink(link, url, label, filename) {
+  function enableDownload(id, url, label, filename) {
+    const link = $(id);
     if (!link) return;
     link.href = url;
     link.textContent = label;
@@ -60,84 +53,59 @@
     if (filename) link.setAttribute('download', filename);
   }
 
-  function formatDate(value) {
-    if (!value) return 'Belum dirilis';
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) return 'Belum dirilis';
-    return new Intl.DateTimeFormat('id-ID', {day:'numeric',month:'short',year:'numeric'}).format(parsed);
-  }
+  async function init() {
+    const androidState = $('androidState');
+    const androidStatus = $('androidStatus');
+    const androidVersion = $('androidVersion');
+    const androidDate = $('androidDate');
 
-  async function initDownloads() {
-    const platform = getPlatform();
-    if (detected) detected.textContent = platform === 'android' ? 'ANDROID DEVICE' : platform === 'windows' ? 'WINDOWS DEVICE' : 'WEB / OTHER DEVICE';
-
-    let release = {};
     try {
-      const response = await fetch('./latest.json', {cache:'no-store',headers:{Accept:'application/json'}});
-      if (!response.ok) throw new Error('Android release metadata unavailable');
-      release = await response.json();
+      const response = await fetch('./latest.json', {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error('Metadata rilis tidak tersedia.');
+      const release = await response.json();
+
+      const androidReady = release.available === true && isOfficialApkUrl(release.apkUrl);
+      const version = release.version || '0.0.0';
+
+      if (androidReady) {
+        if (androidState) androidState.textContent = 'AVAILABLE NOW';
+        if (androidVersion) androidVersion.textContent = 'VERSION ' + version;
+        if (androidDate) androidDate.textContent = formatDate(release.publishedAt);
+        enableDownload('androidDownload', release.apkUrl, '↓ Download for Android', release.apkName || 'Motion-Effect.apk');
+        if (androidStatus) {
+          const size = release.apkSize ? ' · ' + (release.apkSize / 1048576).toFixed(1) + ' MB' : '';
+          androidStatus.textContent = (release.apkName || 'Official Android APK') + size;
+        }
+      } else {
+        if (androidState) androidState.textContent = 'COMING SOON';
+        if (androidVersion) androidVersion.textContent = 'VERSION NOT RELEASED';
+        if (androidDate) androidDate.textContent = 'RELEASE DATE —';
+        disableDownload('androidDownload', 'Android version coming soon');
+        if (androidStatus) androidStatus.textContent = release.notes || 'APK Android belum dipublikasikan.';
+      }
+
+      const windowsUrl = release.windowsUrl || release.windows?.url;
+      const windowsReady = release.windowsAvailable === true && isOfficialWindowsUrl(windowsUrl);
+      if (windowsReady) {
+        if ($('windowsState')) $('windowsState').textContent = 'AVAILABLE NOW';
+        enableDownload('windowsDownload', windowsUrl, '↓ Download for Windows', release.windowsName || 'Motion-Effect-Setup.exe');
+        if ($('windowsStatus')) $('windowsStatus').textContent = release.windowsName || 'Official Windows installer';
+      } else {
+        if ($('windowsState')) $('windowsState').textContent = 'IN DEVELOPMENT';
+        disableDownload('windowsDownload', 'Windows version coming soon');
+        if ($('windowsStatus')) $('windowsStatus').textContent = 'Installer Windows belum dipublikasikan.';
+      }
     } catch (error) {
       console.warn('Motion Effect release check failed:', error);
-    }
-
-    const androidReady = release.available === true && isOfficialApkUrl(release.apkUrl);
-    const windowsUrl = release.windowsUrl || release.windows?.url;
-    const windowsReady = release.windowsAvailable === true && isOfficialWindowsUrl(windowsUrl);
-    const version = release.version || 'belum tersedia';
-    if (mainVersion) mainVersion.textContent = 'ANDROID VERSION ' + version;
-    if (androidMeta) androidMeta.textContent = 'APK · ' + (androidReady ? 'v' + version + ' · ' + formatDate(release.publishedAt) : 'Belum dipublikasikan');
-
-    if (androidReady) {
-      setAvailableLink(androidOption, release.apkUrl, 'Download ↓', release.apkName || 'Motion-Effect.apk');
-    } else {
-      setUnavailableLink(androidOption, 'Coming soon');
-    }
-
-    if (platform === 'android') {
-      if (intro) intro.textContent = 'Versi Android dipilih otomatis untuk perangkat ini.';
-      if (androidReady) {
-        setAvailableLink(primary, release.apkUrl, '↓ Download for Android', release.apkName || 'Motion-Effect.apk');
-        if (primaryStatus) primaryStatus.textContent = (release.apkName || 'Motion Effect APK') + ' · ' + (release.apkSize ? (release.apkSize / 1048576).toFixed(1) + ' MB' : 'Ukuran file tidak diketahui');
-      } else {
-        setUnavailableLink(primary, 'Android version — coming soon');
-        if (primaryStatus) primaryStatus.textContent = 'APK Android akan tersedia setelah rilis resmi dipublikasikan.';
-      }
-    } else if (platform === 'windows') {
-      if (intro) intro.textContent = 'Versi Windows akan dipilih otomatis untuk perangkat ini.';
-      if (windowsReady) {
-        setAvailableLink(primary, windowsUrl, '↓ Download for Windows', release.windowsName || 'Motion-Effect-Setup.exe');
-        if (primaryStatus) primaryStatus.textContent = (release.windowsName || 'Motion Effect Installer') + (release.windowsSize ? ' · ' + (release.windowsSize / 1048576).toFixed(1) + ' MB' : '');
-      } else {
-        setUnavailableLink(primary, 'Windows version — coming soon');
-        if (primaryStatus) primaryStatus.textContent = 'Installer Windows belum dipublikasikan.';
-      }
-    } else {
-      if (intro) intro.textContent = 'Gunakan Web Studio sekarang, atau pilih versi perangkat dari daftar unduhan.';
-      setAvailableLink(primary, './app.html', 'Open Web Studio ↗');
-      if (primaryStatus) primaryStatus.textContent = 'Tidak ada installer khusus untuk platform browser ini.';
+      if (androidState) androidState.textContent = 'RELEASE CHECK UNAVAILABLE';
+      if (androidStatus) androidStatus.textContent = 'Tidak dapat memeriksa rilis. Coba muat ulang halaman.';
+      disableDownload('androidDownload', 'Release unavailable');
+      disableDownload('windowsDownload', 'Coming soon');
     }
   }
 
-  if (toggle && panel) {
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      panel.hidden = expanded;
-    });
-  }
-
-  if (install) {
-    install.addEventListener('click', async () => {
-      if (window.PWA && typeof window.PWA.install === 'function') {
-        const installed = await window.PWA.install();
-        if (installHelp) installHelp.textContent = installed
-          ? 'Permintaan pemasangan diterima. Ikuti petunjuk browser.'
-          : 'Buka menu browser lalu pilih Install app atau Tambahkan ke layar utama.';
-      } else if (installHelp) {
-        installHelp.textContent = 'Buka menu browser lalu pilih Install app atau Tambahkan ke layar utama.';
-      }
-    });
-  }
-
-  initDownloads();
+  init();
 })();
