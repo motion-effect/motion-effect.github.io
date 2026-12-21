@@ -2,8 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const APK_REPO = 'motion-effect/Motion-effect-android';
-  const WIN_REPO = 'motion-effect/Motion-effect-windows';
-  const date = value => {
+    const date = value => {
     if (!value) return 'Tanggal tidak tersedia';
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? 'Tanggal tidak tersedia' :
@@ -80,9 +79,9 @@
   }
   async function init() {
     try {
-      const [android, windows] = await Promise.all([releases(APK_REPO), releases(WIN_REPO)]);
+      const android = await releases(APK_REPO);
       renderAndroid(android);
-      renderWindows(windows);
+      renderWindows([]);
     } catch (error) {
       console.warn('Release history unavailable', error);
       if ($('androidVersions')) $('androidVersions').innerHTML =
