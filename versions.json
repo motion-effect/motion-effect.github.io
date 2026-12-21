@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:54:41Z",
+  "updatedAt": "2026-12-21T12:47:03Z",
   "android": [
     {
       "version": "1.0.0",
@@ -7,9 +7,9 @@
       "publishedAt": "2026-12-21T00:31:45Z",
       "prerelease": false,
       "name": "Motion Effect v1.0",
-      "url": "https://github.com/motion-effect/Motion-effect-android/releases/download/v1.0.0/Motion.Effect.apk",
-      "apkName": "Motion.Effect.apk",
-      "apkSize": 9970894,
+      "url": "https://github.com/motion-effect/Motion-effect-android/releases/download/v1.0.0/MotionEffect-v1.0.0.apk",
+      "apkName": "MotionEffect-v1.0.0.apk",
+      "apkSize": 25484549,
       "notes": ""
     }
   ],
