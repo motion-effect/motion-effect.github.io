@@ -47,3 +47,98 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#687386;font-s
   .content{animation:none}
   .loading-screen,.loading-screen.is-hidden{filter:none;transform:none}
 }
+
+
+/* MOTION EFFECT — AURORA GLASS LOADER REDESIGN */
+.loading-screen{
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 44%,#7766d844 0%,transparent 28%),
+    radial-gradient(ellipse at 18% 20%,#42bfc51b 0%,transparent 34%),
+    radial-gradient(ellipse at 82% 78%,#bd78e51c 0%,transparent 32%),
+    #080a12!important;
+}
+.loading-screen:before{
+  content:"";
+  position:absolute;
+  width:min(78vw,620px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:conic-gradient(from 20deg,transparent,#8d7bff22,#6ce1e522,transparent,#d49bff20,transparent);
+  filter:blur(42px);
+  opacity:.9;
+  animation:me-aurora-spin 13s linear infinite;
+  pointer-events:none;
+}
+.loading-screen:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.14;
+  background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 76%);
+  pointer-events:none;
+}
+.loader-content{
+  position:relative;
+  z-index:1;
+  width:min(340px,82vw);
+  gap:15px;
+  padding:34px 26px 27px;
+  border:1px solid #ffffff18;
+  border-radius:26px;
+  background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+  box-shadow:0 30px 100px #0008,inset 0 1px #ffffff18;
+  backdrop-filter:blur(28px) saturate(150%);
+  -webkit-backdrop-filter:blur(28px) saturate(150%);
+}
+.loader-logo{
+  position:relative;
+  width:76px;
+  height:76px;
+  border:1px solid #ffffff75;
+  border-radius:24px;
+  background:linear-gradient(145deg,#d4ceff 0%,#9688f1 42%,#5bcbd4 100%);
+  color:#101321;
+  font-size:22px;
+  box-shadow:0 0 55px #9d8cff66,inset 0 2px 3px #ffffffb8,inset 0 -10px 22px #42418b44;
+  animation:logoFloat 2.2s ease-in-out infinite alternate,me-logo-glow 3s ease-in-out infinite alternate;
+}
+.loader-logo:before{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border:1px solid #b8adff55;
+  border-radius:29px;
+  transform:rotate(18deg);
+  animation:me-loader-orbit 8s linear infinite;
+}
+.loader-logo:after{
+  content:"";
+  position:absolute;
+  width:7px;height:7px;
+  right:-10px;top:8px;
+  border-radius:50%;
+  background:#8be8e8;
+  box-shadow:0 0 16px #8be8e8;
+}
+.loader-title{font-size:14px;letter-spacing:.2em;margin-top:5px}
+.loader-sub{font-size:8px;letter-spacing:.16em;color:#aab4c8}
+.loader-progress{
+  height:4px;
+  margin-top:12px;
+  background:#ffffff13;
+  box-shadow:0 0 0 1px #ffffff08;
+}
+.loader-progress i{
+  background:linear-gradient(90deg,#a99bff,#7be3e5,#d8a4ff);
+  box-shadow:0 0 18px #9d8cffaa;
+}
+.loader-meta{font-size:8px;color:#8995aa}
+@keyframes me-aurora-spin{to{transform:rotate(360deg)}}
+@keyframes me-loader-orbit{to{transform:rotate(378deg)}}
+@media(prefers-reduced-motion:reduce){
+  .loading-screen:before,.loader-logo:before{animation:none}
+}
