@@ -44,7 +44,23 @@ button:disabled{opacity:.5}
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ getAuth,
+ onAuthStateChanged,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signInWithPopup,
+ signInWithCredential,
+ GoogleAuthProvider,
+ sendPasswordResetEmail,
+ signOut,
+ updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getGoogleIdToken,
+ isNativePlatform
+} from "./google-auth.bundle.js";
 
 const firebaseConfig = {
  apiKey: 'AIzaSyAAq0yCK5oy7wrkkR11xRJXIMcOgWdSMeU', // Isi dengan Web API Key asli Anda dari Firebase Console
@@ -115,16 +131,35 @@ $('form').onsubmit=e=>{
 };
 
 $('google').onclick=()=>run(async()=>{
- const {user}=await signInWithPopup(auth,new GoogleAuthProvider());
- show(user);say('');
- setTimeout(()=>{location.href='app.html#profile'},120);
+ let user;
+
+ if(isNativePlatform()){
+  // Login Google native Android
+  const idToken=await getGoogleIdToken();
+
+  // Gunakan Firebase Auth JavaScript yang sama
+  const credential=GoogleAuthProvider.credential(idToken);
+
+  const result=await signInWithCredential(auth,credential);
+  user=result.user;
+
+ }else{
+  // Login Google melalui browser
+  const result=await signInWithPopup(
+   auth,
+   new GoogleAuthProvider()
+  );
+
+  user=result.user;
+ }
+
+ show(user);
+ say('');
+
+ setTimeout(()=>{
+  location.href='app.html#profile';
+ },120);
 });
-$('forgot').onclick=()=>{
- const email=$('email').value.trim();
- if(!email)return say('Isi email dulu.');
- run(async()=>{await sendPasswordResetEmail(auth,email);say('Link reset sudah dikirim.')});
-};
-$('logout').onclick=()=>run(async()=>{await signOut(auth);say('')});
 
 try{
  const app=initializeApp(firebaseConfig);
