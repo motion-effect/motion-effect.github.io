@@ -142,3 +142,35 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#687386;font-s
 @media(prefers-reduced-motion:reduce){
   .loading-screen:before,.loader-logo:before{animation:none}
 }
+
+
+/* MOTION EFFECT — TIMELINE STARTUP SPLASH */
+.startup-splash{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#211943 0,#100d20 42%,#08070f 100%);color:#f6f5fa;animation:splash-safety-dismiss .4s 3.5s forwards}
+.splash-aura{position:absolute;width:min(78vw,720px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 25deg,transparent,#7657ee44,#43d5e644,#ff6ec744,transparent);filter:blur(70px);opacity:.56;animation:splash-aura 8s linear infinite}
+.splash-content{position:relative;display:flex;flex-direction:column;align-items:center;width:min(84vw,440px);animation:splash-enter .8s cubic-bezier(.2,.8,.2,1) both}
+.splash-mark{position:relative;width:76px;height:76px;margin-bottom:20px;border:1px solid #ffffff30;border-radius:24px;background:linear-gradient(145deg,#ffffff1b,#ffffff05);box-shadow:0 12px 70px #8b6cff44,inset 0 1px #ffffff38;backdrop-filter:blur(18px);transform:rotate(-8deg)}
+.splash-mark span,.splash-mark i,.splash-mark b{position:absolute;display:block;border-radius:5px;transform:skewY(-24deg)}
+.splash-mark span{left:18px;top:17px;width:13px;height:42px;background:#b49cff;box-shadow:0 0 24px #b49cffaa}
+.splash-mark i{left:34px;top:25px;width:13px;height:34px;background:#67d8ff;box-shadow:0 0 24px #67d8ffaa}
+.splash-mark b{left:50px;top:34px;width:9px;height:25px;background:#ffc857;box-shadow:0 0 22px #ffc857aa}
+.splash-title{font:700 23px/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:.11em}
+.splash-title span{color:#b49cff}
+.splash-caption{margin-top:9px;color:#a19dbb;font-size:12px;letter-spacing:.04em}
+.splash-timeline{position:relative;width:100%;height:44px;margin-top:35px;overflow:hidden;border:1px solid #ffffff13;border-radius:12px;background:#ffffff06}
+.splash-timeline i,.splash-timeline b{position:absolute;height:7px;border-radius:6px;opacity:.85;animation:splash-clip 1.5s cubic-bezier(.2,.8,.2,1) both}
+.splash-timeline i:nth-child(1){top:7px;left:8%;width:32%;background:linear-gradient(90deg,#7657ee,#b49cff)}
+.splash-timeline i:nth-child(2){top:19px;left:35%;width:44%;background:linear-gradient(90deg,#1dbea0,#67d8ff);animation-delay:.12s}
+.splash-timeline i:nth-child(3){top:30px;left:17%;width:24%;background:linear-gradient(90deg,#ff8bb5,#ffc857);animation-delay:.24s}
+.splash-timeline i:nth-child(4){top:7px;left:72%;width:20%;background:linear-gradient(90deg,#ff6ec7,#b49cff);animation-delay:.3s}
+.splash-timeline b{top:3px;left:47%;width:2px;height:36px;border-radius:0;background:#fff;box-shadow:0 0 12px #fff;animation:splash-playhead 1.7s ease-in-out infinite alternate}
+.splash-progress{width:72%;height:3px;margin-top:19px;overflow:hidden;border-radius:5px;background:#ffffff16}
+.splash-progress span{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7657ee,#67d8ff,#ffc857);box-shadow:0 0 14px #9f82ff;animation:splash-progress 1.35s cubic-bezier(.4,0,.2,1) forwards}
+.startup-splash.is-leaving{animation:splash-exit .48s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes splash-enter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes splash-aura{to{transform:rotate(360deg)}}
+@keyframes splash-clip{from{opacity:0;transform:translateX(-35px) scaleX(.7)}to{opacity:.85;transform:none}}
+@keyframes splash-playhead{from{left:8%}to{left:91%}}
+@keyframes splash-progress{from{width:0}to{width:100%}}
+@keyframes splash-exit{to{opacity:0;visibility:hidden;transform:scale(1.025);pointer-events:none}}
+@keyframes splash-safety-dismiss{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.startup-splash,.splash-aura,.splash-content,.splash-timeline i,.splash-timeline b,.splash-progress span{animation-duration:.01ms!important;animation-iteration-count:1!important}}
