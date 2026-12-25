@@ -1,1 +1,17 @@
-{"updatedAt":null,"android":[],"windows":[]}
+{
+  "updatedAt": "2026-12-25T01:54:02Z",
+  "android": [
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "publishedAt": "2026-12-21T14:31:05Z",
+      "prerelease": false,
+      "name": "Motion Effect v1.0",
+      "url": "https://github.com/motion-effect/Motion-effect-android/releases/download/v1.0.0/Motion.Effect.v1.0.apk",
+      "apkName": "Motion.Effect.v1.0.apk",
+      "apkSize": 8995419,
+      "notes": "**Motion Effect** adalah aplikasi editing video modern yang dirancang untuk menghadirkan pengalaman editing kreatif dalam satu tempat. Dilengkapi dengan antarmuka modern, pengelolaan proyek, fitur media, dan editor video yang terus dikembangkan.**\r\n\r\n**Create. Edit. Make Your Motion.**\r\n\r\n**Version: 1.0 Beta Testing**"
+    }
+  ],
+  "windows": []
+}
